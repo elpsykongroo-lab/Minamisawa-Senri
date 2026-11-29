@@ -1,4 +1,11 @@
 {
+  "hero": {
+    "kicker": "CHAOS;CHILD / OBSERVER ARCHIVE",
+    "title": "南沢泉理",
+    "enTitle": "MINAMISAWA SENRI",
+    "caption": "她的名字是南沢泉理，出场自chaos；child,混沌之子，是世界上最好的姐姐",
+    "image": "images/hero-1795932055147.png"
+  },
   "profile": {
     "nickname": "Minamisawa Senri",
     "steamText": "Steam 玩家主页",
@@ -19,11 +26,17 @@
       "enTitle": "The Witcher 3: Wild Hunt",
       "tier": "S",
       "score": 9.3,
-      "platforms": ["PC"],
+      "platforms": [
+        "PC"
+      ],
       "status": "已通关",
       "year": "2024",
       "playtime": "80h+",
-      "genres": ["开放世界", "RPG", "剧情向"],
+      "genres": [
+        "开放世界",
+        "RPG",
+        "剧情向"
+      ],
       "cover": "",
       "accent": "linear-gradient(135deg, #3c2f5c 0%, #8a4267 55%, #d67a63 100%)",
       "shortReview": "十分优秀的开放世界游戏，唯有部分机制太过古老。",
@@ -38,11 +51,17 @@
       "enTitle": "Grand Theft Auto V",
       "tier": "B",
       "score": 7.6,
-      "platforms": ["PC"],
+      "platforms": [
+        "PC"
+      ],
       "status": "已通关",
       "year": "2024",
       "playtime": "60h+",
-      "genres": ["开放世界", "动作冒险", "沙盒"],
+      "genres": [
+        "开放世界",
+        "动作冒险",
+        "沙盒"
+      ],
       "cover": "",
       "accent": "linear-gradient(135deg, #1d4e78 0%, #3a8fb7 55%, #7ec8c9 100%)",
       "shortReview": "可以体验到正常生活做不到的事，但是bug太多，官方运营不上心。",
@@ -57,11 +76,17 @@
       "enTitle": "Sample Entry A",
       "tier": "A",
       "score": 8.6,
-      "platforms": ["Switch", "PC"],
+      "platforms": [
+        "Switch",
+        "PC"
+      ],
       "status": "全成就",
       "year": "2025",
       "playtime": "42h",
-      "genres": ["剧情向", "文字冒险"],
+      "genres": [
+        "剧情向",
+        "文字冒险"
+      ],
       "cover": "",
       "accent": "linear-gradient(135deg, #5d5fef 0%, #8b6df0 55%, #f08cc8 100%)",
       "shortReview": "A 级占位示例，点击右上角小锁登录后可以直接修改内容或上传封面图。",
@@ -76,11 +101,15 @@
       "enTitle": "Sample Entry C",
       "tier": "C",
       "score": 6.2,
-      "platforms": ["手机"],
+      "platforms": [
+        "手机"
+      ],
       "status": "坑了",
       "year": "2023",
       "playtime": "8h",
-      "genres": ["动作冒险"],
+      "genres": [
+        "动作冒险"
+      ],
       "cover": "",
       "accent": "linear-gradient(135deg, #4b5563 0%, #64748b 55%, #94a3b8 100%)",
       "shortReview": "C 级占位示例，不需要时可以在管理模式中一键删除。",
