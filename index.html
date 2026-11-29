@@ -249,7 +249,7 @@
       display: flex;
       align-items: center;
       padding: 16px 0 52px;
-      margin-bottom: 44px;
+      margin-bottom: 56px;
       position: relative;
     }
 
@@ -420,6 +420,35 @@
       padding-left: 14px;
     }
 
+    .intro-section {
+      margin-bottom: 72px;
+      padding: 40px 0;
+      border-top: 2px solid #000;
+    }
+
+    .intro-body {
+      margin-top: 24px;
+      padding: 26px 32px;
+      background: var(--surface);
+      border-left: 4px solid #000;
+      border-radius: 0 var(--r-media) var(--r-media) 0;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .intro-body.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-body p {
+      font-size: 17px;
+      line-height: 2;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
     .profile-section {
       border-top: 2px solid #000;
       border-bottom: 2px solid #000;
@@ -428,51 +457,11 @@
     }
 
     .profile-top {
-      display: flex;
-      gap: 32px;
-      align-items: flex-start;
       padding-bottom: 32px;
     }
 
-    .avatar-frame {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      flex-shrink: 0;
-      border: 1.5px solid #000;
-      border-radius: var(--r-media);
-      overflow: hidden;
-      background: var(--media);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Jost", sans-serif;
-      font-size: 32px;
-      font-weight: 700;
-    }
-
-    .avatar-frame img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .profile-info {
-      flex: 1;
-      min-width: 0;
-      padding-right: 64px;
-    }
-
-    .profile-kicker {
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      color: var(--ink-muted);
+      width: 100%;
     }
 
     .profile-name-row {
@@ -493,15 +482,8 @@
       font-size: 15px;
       color: var(--ink-soft);
       line-height: 1.85;
-      max-width: 780px;
-      margin-bottom: 16px;
+      max-width: 860px;
       white-space: pre-line;
-    }
-
-    .profile-tags {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .label-black {
@@ -2055,7 +2037,7 @@
       .hero {
         min-height: auto;
         padding: 36px 0 36px;
-        margin-bottom: 28px;
+        margin-bottom: 32px;
       }
       .hero__inner {
         flex-direction: column;
@@ -2090,12 +2072,16 @@
       .hero__caption {
         font-size: 14.5px;
       }
-      .profile-top {
-        flex-direction: column;
-        gap: 18px;
+      .intro-section {
+        margin-bottom: 44px;
+        padding: 28px 0;
       }
-      .profile-info {
-        padding-right: 0;
+      .intro-body {
+        padding: 18px 16px;
+      }
+      .intro-body p {
+        font-size: 15px;
+        line-height: 1.9;
       }
       .profile-name {
         font-size: 26px;
@@ -2198,6 +2184,16 @@
         <div class="hero__image">
           <img id="heroMainImg" src="images/senri.png" data-orig="images/senri.png" alt="神秘少女" />
         </div>
+      </div>
+    </section>
+
+    <section class="intro-section" id="introSection">
+      <header class="subheader" data-reveal="1">
+        <h2 class="en"><span class="subheader-wipe">INTRODUCTION</span></h2>
+        <div class="subheader-sub scramble-text" data-text="自我介绍">自我介绍</div>
+      </header>
+      <div class="intro-body" data-fade="1">
+        <p>你好呀，我是一个喜欢南沢泉理的人，所以我的网络ID基本都是泉理的英文名MINAMISAWA-SENRI，那么这个网站第一是为了制作一个泉理粉丝向的个人网站，第二是满足自己的分享欲和表达欲，向大家来介绍我自己的游戏生涯，b站刷了这么多排名视频，自己心里也痒痒的，所以大家可以继续向下划。来看看我的游戏经历和大量泉理粉丝向内容吧（笑）</p>
       </div>
     </section>
 
@@ -2449,11 +2445,7 @@
     const DEFAULT_DATA = {
       profile: {
         nickname: "Minamisawa Senri",
-        steamText: "STEAM PROFILE",
-        steamUrl: "https://steamcommunity.com/",
-        avatar: "",
-        bio: "这里是我的个人游戏档案室，用来记录玩过的每一段世界与故事。",
-        tags: ["PC 主力", "开放世界爱好者", "剧情党", "持续更新中"]
+        bio: "这里是我的个人游戏档案室，用来记录玩过的每一段世界与故事。"
       },
       games: [
         {
@@ -2725,11 +2717,13 @@
 
     function initScrollReveal() {
       const headers = document.querySelectorAll(".subheader[data-reveal]");
+      const fades = document.querySelectorAll("[data-fade]");
       if (!("IntersectionObserver" in window)) {
         headers.forEach(h => {
           h.classList.add("is-visible");
           runScramble(h.querySelector(".scramble-text"));
         });
+        fades.forEach(f => f.classList.add("is-visible"));
         return;
       }
 
@@ -2737,13 +2731,15 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            runScramble(entry.target.querySelector(".scramble-text"));
+            const scramble = entry.target.querySelector(".scramble-text");
+            if (scramble) runScramble(scramble);
             io.unobserve(entry.target);
           }
         });
       }, { threshold: 0.15 });
 
       headers.forEach(h => io.observe(h));
+      fades.forEach(f => io.observe(f));
     }
 
     async function ghFetch(endpoint, options = {}) {
@@ -2938,32 +2934,15 @@
       const avg = total ? (games.reduce((s, g) => s + Number(g.score || 0), 0) / total).toFixed(1) : "0.0";
       const sCount = games.filter(g => g.tier === "S").length;
 
-      const avatarSrc = resolveImgSrc(p.avatar);
-      const avatarHtml = `
-        <span>${escapeHtml((p.nickname || "MS").slice(0, 2).toUpperCase())}</span>
-        ${avatarSrc ? `<img src="${escapeHtml(avatarSrc)}" data-orig="${escapeHtml(p.avatar)}" alt="avatar" onerror="handleImgFallback(this)" />` : ""}
-      `;
-
       document.title = `${p.nickname || "PERSONAL"} · GAME ARCHIVE`;
 
       document.getElementById("profileCard").innerHTML = `
         <div class="profile-top">
-          <div class="avatar-frame">${avatarHtml}</div>
           <div class="profile-info">
-            <div class="profile-kicker en">OBSERVER PROFILE / PERSONAL GAME ARCHIVE</div>
             <div class="profile-name-row">
               <h2 class="profile-name mincho">${escapeHtml(p.nickname)}</h2>
-              ${p.steamUrl ? `
-                <a class="btn btn--compact" href="${escapeHtml(p.steamUrl)}" target="_blank" rel="noopener">
-                  <span>${escapeHtml(p.steamText || "STEAM PROFILE")}</span>
-                  <svg class="icon-svg" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></svg>
-                </a>
-              ` : ""}
             </div>
-            <p class="profile-bio">${escapeHtml(p.bio)}</p>
-            <div class="profile-tags">
-              ${(p.tags || []).map(t => `<span class="label-black">${escapeHtml(t)}</span>`).join("")}
-            </div>
+            ${p.bio ? `<p class="profile-bio">${escapeHtml(p.bio)}</p>` : ""}
           </div>
         </div>
         <div class="stats-grid">
