@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Minamisawa Senri · GAME ARCHIVE</title>
+  <script>
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -239,7 +248,7 @@
       min-height: calc(100vh - 48px);
       display: flex;
       align-items: center;
-      padding: 20px 0 56px;
+      padding: 16px 0 52px;
       margin-bottom: 44px;
       position: relative;
     }
@@ -249,11 +258,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 56px;
+      gap: 48px;
     }
 
     .hero__text {
-      width: 45%;
+      width: 46%;
       order: 1;
       z-index: 2;
       opacity: 0;
@@ -264,7 +273,7 @@
     }
 
     .hero__image {
-      width: 55%;
+      width: 54%;
       order: 2;
       position: relative;
       display: flex;
@@ -298,75 +307,119 @@
       pointer-events: none;
     }
 
-    .hero__placeholder {
+    .hero__logo {
       width: 100%;
-      max-width: 460px;
-      aspect-ratio: 962 / 1052;
-      border: 1.5px dashed rgba(0, 0, 0, 0.28);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .hero__logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: none;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero__mystery {
+      font-size: 42px;
+      line-height: 1.25;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+      color: #000;
+    }
+
+    .hero__spoiler {
+      position: relative;
+      border: 1.5px solid rgba(32, 32, 32, 0.16);
+      background: rgba(245, 245, 245, 0.72);
       border-radius: var(--r-media);
+      padding: 20px 22px;
+      overflow: hidden;
+      transition: border-color 260ms ease, background-color 260ms ease;
+    }
+
+    .hero__spoiler-trigger {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: rgba(255, 255, 255, 0.52);
+      color: #000;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 28px;
-      text-align: center;
-      color: var(--ink-muted);
+      gap: 8px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      z-index: 5;
+      transition: background-color 200ms ease;
+    }
+
+    .hero__spoiler-trigger:hover {
+      background: rgba(255, 255, 255, 0.76);
+      text-decoration: none;
+    }
+
+    .hero__spoiler-content {
+      filter: blur(10px);
+      opacity: 0.45;
+      user-select: none;
+      pointer-events: none;
+      transition: filter 320ms ease, opacity 320ms ease;
+    }
+
+    .hero__spoiler.revealed {
+      border-color: #000;
       background: #fff;
     }
 
-    .hero__placeholder-code {
-      font-size: 13px;
-      letter-spacing: 0.16em;
+    .hero__spoiler.revealed .hero__spoiler-trigger {
+      display: none;
+    }
+
+    .hero__spoiler.revealed .hero__spoiler-content {
+      filter: none;
+      opacity: 1;
+      user-select: auto;
+      pointer-events: auto;
+    }
+
+    .hero__realname-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hero__realname {
+      font-size: 30px;
+      line-height: 1.2;
       color: #000;
     }
 
-    .hero__placeholder-tip {
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .hero__kicker {
+    .hero__realname-en {
       font-size: 12px;
-      letter-spacing: 0.2em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .hero__en {
-      font-size: 15px;
       letter-spacing: 0.16em;
-      color: #000;
-      margin-bottom: 8px;
-    }
-
-    .hero__title {
-      font-size: 56px;
-      line-height: 1.15;
-      letter-spacing: 0.04em;
-      margin-bottom: 28px;
+      color: var(--ink-muted);
     }
 
     .hero__caption {
-      font-size: 18px;
-      line-height: 1.95;
+      font-size: 16px;
+      line-height: 1.85;
       color: var(--ink);
-      border-left: 4px solid #000;
-      padding: 4px 0 4px 20px;
-      margin-bottom: 36px;
-      white-space: pre-line;
-    }
-
-    .hero__actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      border-left: 3px solid #000;
+      padding-left: 14px;
     }
 
     .profile-section {
-      scroll-margin-top: 32px;
       border-top: 2px solid #000;
       border-bottom: 2px solid #000;
       padding: 36px 0 0;
@@ -1588,23 +1641,6 @@
       margin-bottom: 20px;
     }
 
-    .form-section-title {
-      font-size: 13px;
-      font-weight: 700;
-      background: #000;
-      color: #fff;
-      display: inline-block;
-      padding: 4px 10px;
-      margin: 8px 0 14px;
-      letter-spacing: 0.08em;
-    }
-
-    .form-divider {
-      border: none;
-      border-bottom: 2px dotted #000;
-      margin: 20px 0 16px;
-    }
-
     .spec-dl {
       display: grid;
       grid-template-columns: 120px 1fr;
@@ -1795,7 +1831,7 @@
     }
 
     .form-field textarea {
-      min-height: 96px;
+      min-height: 110px;
       resize: vertical;
       line-height: 1.7;
     }
@@ -1869,27 +1905,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .img-preview-box.avatar-preview {
-      width: 92px;
-      height: 92px;
-    }
-
-    .img-preview-box.hero-preview {
-      height: 190px;
-      background-color: #fff;
-      background-image:
-        linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
-        linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
-        linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-    }
-
-    .img-preview-box.hero-preview img {
-      object-fit: contain;
     }
 
     .form-hint {
@@ -2007,8 +2022,8 @@
       .hero__inner {
         gap: 32px;
       }
-      .hero__title {
-        font-size: 42px;
+      .hero__mystery {
+        font-size: 34px;
       }
       .carousel-slide {
         grid-template-columns: 1fr;
@@ -2043,27 +2058,35 @@
       }
       .hero__inner {
         flex-direction: column;
-        gap: 28px;
+        gap: 24px;
       }
       .hero__image {
         width: 100%;
         order: 1;
       }
       .hero__image img {
-        max-height: 58vh;
+        max-height: 56vh;
       }
       .hero__text {
         width: 100%;
         order: 2;
       }
-      .hero__title {
-        font-size: 34px;
-        margin-bottom: 18px;
+      .hero__logo {
+        max-width: 340px;
+        margin-bottom: 16px;
+      }
+      .hero__mystery {
+        font-size: 28px;
+        margin-bottom: 16px;
+      }
+      .hero__spoiler {
+        padding: 16px;
+      }
+      .hero__realname {
+        font-size: 24px;
       }
       .hero__caption {
-        font-size: 15px;
-        padding-left: 14px;
-        margin-bottom: 24px;
+        font-size: 14.5px;
       }
       .profile-top {
         flex-direction: column;
@@ -2149,7 +2172,32 @@
   <div class="admin-bar" id="adminBar"></div>
 
   <div class="container">
-    <section class="hero" id="heroSection"></section>
+    <section class="hero" id="heroSection">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <div class="hero__logo">
+            <img id="heroLogoImg" src="images/chaoschild.png" data-orig="images/chaoschild.png" alt="CHAOS;CHILD" />
+          </div>
+          <h1 class="hero__mystery mincho">神秘少女</h1>
+          <div class="hero__spoiler" id="heroSpoiler">
+            <button type="button" class="hero__spoiler-trigger" id="heroSpoilerBtn">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>
+              <span>点击揭晓真名</span>
+            </button>
+            <div class="hero__spoiler-content">
+              <div class="hero__realname-row">
+                <span class="hero__realname mincho">南沢泉理</span>
+                <span class="hero__realname-en en">MINAMISAWA SENRI</span>
+              </div>
+              <p class="hero__caption mincho">她的名字是南沢泉理，出场自chaos；child,混沌之子，是世界上最好的姐姐</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero__image">
+          <img id="heroMainImg" src="images/senri.png" data-orig="images/senri.png" alt="神秘少女" />
+        </div>
+      </div>
+    </section>
 
     <header class="profile-section" id="profileCard"></header>
 
@@ -2293,90 +2341,6 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="profileModal" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true">
-      <button class="modal-close" id="profileClose" aria-label="关闭">
-        <svg viewBox="0 0 60 60"><path d="M16,16L44,44" /><path d="M44,16L16,44" /></svg>
-      </button>
-      <div class="modal-content">
-        <h3 class="modal-title mincho">编辑首页与个人名片</h3>
-        <p class="modal-en">保存后将自动提交到 GitHub 仓库</p>
-        <form id="profileForm">
-          <div class="form-section-title">首屏主视觉设置</div>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="pfHeroTitle">首屏主标题</label>
-              <input type="text" id="pfHeroTitle" placeholder="例如：南沢泉理" />
-            </div>
-            <div class="form-field">
-              <label for="pfHeroEn">首屏英文副标</label>
-              <input type="text" id="pfHeroEn" placeholder="例如：MINAMISAWA SENRI" />
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="pfHeroKicker">首屏顶部标识文字</label>
-            <input type="text" id="pfHeroKicker" placeholder="例如：CHAOS;CHILD / OBSERVER TOP" />
-          </div>
-          <div class="form-field">
-            <label for="pfHeroCaption">首屏左侧引言文字</label>
-            <textarea id="pfHeroCaption" placeholder="输入首页左侧展示的文字..."></textarea>
-          </div>
-          <div class="form-field">
-            <label for="pfHeroImage">首屏右侧浮现图片（支持直传 PNG 自动保留透明底）</label>
-            <div class="upload-row">
-              <input type="text" id="pfHeroImage" placeholder="images/hero.png 或外部图片链接" />
-              <label class="upload-label">
-                上传主视觉图
-                <input type="file" id="pfHeroFile" accept="image/*" />
-              </label>
-            </div>
-            <div class="img-preview-box hero-preview" id="pfHeroPreview">暂无主视觉图</div>
-          </div>
-
-          <hr class="form-divider" />
-          <div class="form-section-title">个人名片设置</div>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="pfNickname">显示昵称</label>
-              <input type="text" id="pfNickname" required />
-            </div>
-            <div class="form-field">
-              <label for="pfSteamText">主页按钮文字</label>
-              <input type="text" id="pfSteamText" placeholder="例如：STEAM PROFILE" />
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="pfSteamUrl">Steam 主页链接</label>
-            <input type="url" id="pfSteamUrl" placeholder="https://steamcommunity.com/id/..." />
-          </div>
-          <div class="form-field">
-            <label for="pfAvatar">个人头像（支持直接上传本地图片）</label>
-            <div class="upload-row">
-              <input type="text" id="pfAvatar" placeholder="images/avatar.jpg 或外部图片链接（留空显示首字母）" />
-              <label class="upload-label">
-                上传头像
-                <input type="file" id="pfAvatarFile" accept="image/*" />
-              </label>
-            </div>
-            <div class="img-preview-box avatar-preview" id="pfAvatarPreview">无头像</div>
-          </div>
-          <div class="form-field">
-            <label for="pfBio">个人简介</label>
-            <textarea id="pfBio" placeholder="介绍一下你的游戏喜好..."></textarea>
-          </div>
-          <div class="form-field">
-            <label for="pfTags">个人标签（用逗号分隔）</label>
-            <input type="text" id="pfTags" placeholder="PC 主力, 开放世界爱好者, 剧情党" />
-          </div>
-          <div class="form-footer">
-            <button type="button" class="btn btn--sub btn--compact" id="profileCancel">取消</button>
-            <button type="submit" class="btn btn--compact" id="pfSubmitBtn"><span>保存并发布</span></button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="gameModal" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true">
       <button class="modal-close" id="gameClose" aria-label="关闭">
@@ -2480,22 +2444,13 @@
 
     const STORAGE_KEY = "ms_gallery_gh_auth";
 
-    const DEFAULT_HERO = {
-      kicker: "CHAOS;CHILD / OBSERVER ARCHIVE",
-      title: "南沢泉理",
-      enTitle: "MINAMISAWA SENRI",
-      caption: "她的名字是南沢泉理，出场自chaos；child,混沌之子，是世界上最好的姐姐",
-      image: ""
-    };
-
     const DEFAULT_DATA = {
-      hero: structuredClone(DEFAULT_HERO),
       profile: {
         nickname: "Minamisawa Senri",
         steamText: "STEAM PROFILE",
         steamUrl: "https://steamcommunity.com/",
         avatar: "",
-        bio: "这里是我的个人游戏档案室，用来记录玩过的每一段世界与故事。解锁右上角管理模式后，可以直接在这里修改简介与头像。",
+        bio: "这里是我的个人游戏档案室，用来记录玩过的每一段世界与故事。",
         tags: ["PC 主力", "开放世界爱好者", "剧情党", "持续更新中"]
       },
       games: [
@@ -2561,10 +2516,6 @@
 
     function normalizeData(parsed) {
       return {
-        hero: {
-          ...DEFAULT_HERO,
-          ...(parsed && parsed.hero ? parsed.hero : {})
-        },
         profile: {
           ...DEFAULT_DATA.profile,
           ...(parsed && parsed.profile ? parsed.profile : {})
@@ -2679,6 +2630,7 @@
     function triggerHeroEntrance() {
       if (heroAnimated) return;
       heroAnimated = true;
+      window.scrollTo(0, 0);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           document.body.setAttribute("data-loaded", "1");
@@ -2686,51 +2638,22 @@
       });
     }
 
-    function renderHero() {
-      const h = appData.hero || DEFAULT_HERO;
-      const src = resolveImgSrc(h.image);
-      const imageHtml = src
-        ? `<img id="heroMainImg" src="${escapeHtml(src)}" data-orig="${escapeHtml(h.image)}" alt="${escapeHtml(h.title || "Hero Visual")}" onerror="handleImgFallback(this)" />`
-        : `
-          <div class="hero__placeholder">
-            <div class="hero__placeholder-code en">HERO VISUAL · PNG / JPG</div>
-            <div class="hero__placeholder-tip">解锁右上角管理模式，在「编辑名片」中上传你的主视觉图（支持透明底 PNG），进入网页时将自上而下浮现。</div>
-          </div>
-        `;
+    function initHero() {
+      const logoImg = document.getElementById("heroLogoImg");
+      const mainImg = document.getElementById("heroMainImg");
 
-      document.getElementById("heroSection").innerHTML = `
-        <div class="hero__inner">
-          <div class="hero__text">
-            ${h.kicker ? `<div class="hero__kicker en">${escapeHtml(h.kicker)}</div>` : ""}
-            ${h.enTitle ? `<div class="hero__en en">${escapeHtml(h.enTitle)}</div>` : ""}
-            <h1 class="hero__title mincho">${escapeHtml(h.title || "南沢泉理")}</h1>
-            <p class="hero__caption mincho">${escapeHtml(h.caption || DEFAULT_HERO.caption)}</p>
-            <div class="hero__actions">
-              <a class="btn" href="#profileCard">
-                <span>进入游戏档案</span>
-                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
-              </a>
-              <a class="btn btn--sub" href="#archiveSection">
-                <span>直达分级榜单</span>
-              </a>
-            </div>
-          </div>
-          <div class="hero__image">
-            ${imageHtml}
-          </div>
-        </div>
-      `;
+      [logoImg, mainImg].forEach(img => {
+        if (!img) return;
+        img.addEventListener("error", () => handleImgFallback(img));
+      });
 
-      if (!heroAnimated) {
-        const imgEl = document.getElementById("heroMainImg");
-        if (imgEl && !imgEl.complete) {
-          const done = () => triggerHeroEntrance();
-          imgEl.addEventListener("load", done, { once: true });
-          imgEl.addEventListener("error", done, { once: true });
-          setTimeout(done, 700);
-        } else {
-          triggerHeroEntrance();
-        }
+      if (mainImg && !mainImg.complete) {
+        const done = () => triggerHeroEntrance();
+        mainImg.addEventListener("load", done, { once: true });
+        mainImg.addEventListener("error", done, { once: true });
+        setTimeout(done, 700);
+      } else {
+        triggerHeroEntrance();
       }
     }
 
@@ -2976,14 +2899,12 @@
             <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
             <span>新增游戏</span>
           </button>
-          <button class="admin-pill-btn" id="editProfileBtn">编辑名片</button>
           ${hasUnsavedOrder ? `<button class="admin-pill-btn publish" id="saveOrderBtn">保存排序并发布</button>` : ""}
           <button class="admin-pill-btn danger" id="logoutBtn" title="退出并清除本地令牌">退出管理</button>
         </div>
       `;
 
       document.getElementById("addGameBtn").addEventListener("click", () => openGameModal(null));
-      document.getElementById("editProfileBtn").addEventListener("click", openProfileModal);
       if (hasUnsavedOrder) {
         document.getElementById("saveOrderBtn").addEventListener("click", async () => {
           const btn = document.getElementById("saveOrderBtn");
@@ -3366,7 +3287,6 @@
 
     function renderAll() {
       renderAdminBar();
-      renderHero();
       renderProfile();
       populateGenres();
       renderCarousel();
@@ -3375,6 +3295,7 @@
 
     function setModalOpen(id, open) {
       const modal = document.getElementById(id);
+      if (!modal) return;
       modal.classList.toggle("open", open);
       modal.setAttribute("aria-hidden", open ? "false" : "true");
       const anyOpen = document.querySelector(".modal-backdrop.open");
@@ -3474,26 +3395,6 @@
       }
     }
 
-    function openProfileModal() {
-      const h = appData.hero || DEFAULT_HERO;
-      const p = appData.profile;
-      document.getElementById("pfHeroTitle").value = h.title || "";
-      document.getElementById("pfHeroEn").value = h.enTitle || "";
-      document.getElementById("pfHeroKicker").value = h.kicker || "";
-      document.getElementById("pfHeroCaption").value = h.caption || "";
-      document.getElementById("pfHeroImage").value = h.image || "";
-      updatePreviewBox("pfHeroPreview", h.image, "暂无主视觉图");
-
-      document.getElementById("pfNickname").value = p.nickname || "";
-      document.getElementById("pfSteamText").value = p.steamText || "";
-      document.getElementById("pfSteamUrl").value = p.steamUrl || "";
-      document.getElementById("pfAvatar").value = p.avatar || "";
-      document.getElementById("pfBio").value = p.bio || "";
-      document.getElementById("pfTags").value = (p.tags || []).join(", ");
-      updatePreviewBox("pfAvatarPreview", p.avatar, "无头像");
-      setModalOpen("profileModal", true);
-    }
-
     function openGameModal(id) {
       const game = id ? appData.games.find(g => g.id === id) : null;
       document.getElementById("gameModalTitle").textContent = game ? "编辑游戏" : "新增游戏";
@@ -3529,6 +3430,14 @@
     }
 
     function bindEvents() {
+      window.addEventListener("pageshow", () => {
+        window.scrollTo(0, 0);
+      });
+
+      document.getElementById("heroSpoilerBtn").addEventListener("click", () => {
+        document.getElementById("heroSpoiler").classList.add("revealed");
+      });
+
       document.getElementById("prevBtn").addEventListener("click", e => {
         e.stopPropagation();
         goToSlide(currentSlide - 1);
@@ -3606,12 +3515,10 @@
       document.getElementById("modalClose").addEventListener("click", () => setModalOpen("reviewModal", false));
       document.getElementById("authClose").addEventListener("click", () => setModalOpen("authModal", false));
       document.getElementById("authCancel").addEventListener("click", () => setModalOpen("authModal", false));
-      document.getElementById("profileClose").addEventListener("click", () => setModalOpen("profileModal", false));
-      document.getElementById("profileCancel").addEventListener("click", () => setModalOpen("profileModal", false));
       document.getElementById("gameClose").addEventListener("click", () => setModalOpen("gameModal", false));
       document.getElementById("gameCancel").addEventListener("click", () => setModalOpen("gameModal", false));
 
-      ["reviewModal", "authModal", "profileModal", "gameModal"].forEach(id => {
+      ["reviewModal", "authModal", "gameModal"].forEach(id => {
         document.getElementById(id).addEventListener("click", e => {
           if (e.target.id === id) setModalOpen(id, false);
         });
@@ -3619,7 +3526,7 @@
 
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          ["gameModal", "profileModal", "authModal", "reviewModal"].forEach(id => setModalOpen(id, false));
+          ["gameModal", "authModal", "reviewModal"].forEach(id => setModalOpen(id, false));
         }
       });
 
@@ -3671,87 +3578,6 @@
         } finally {
           btn.disabled = false;
           btn.innerHTML = "<span>验证并解锁</span>";
-        }
-      });
-
-      document.getElementById("pfHeroImage").addEventListener("input", e => {
-        updatePreviewBox("pfHeroPreview", e.target.value.trim(), "暂无主视觉图");
-      });
-
-      document.getElementById("pfHeroFile").addEventListener("change", async e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        showToast("正在上传首屏主视觉图...");
-        try {
-          const { path } = await uploadImageToGithub(file, "hero", 1600, true);
-          document.getElementById("pfHeroImage").value = path;
-          updatePreviewBox("pfHeroPreview", path, "暂无主视觉图");
-          showToast("主视觉图上传成功，点击「保存并发布」生效");
-        } catch (err) {
-          showToast("上传失败：" + err.message, 4500);
-        } finally {
-          e.target.value = "";
-        }
-      });
-
-      document.getElementById("pfAvatar").addEventListener("input", e => {
-        updatePreviewBox("pfAvatarPreview", e.target.value.trim(), "无头像");
-      });
-
-      document.getElementById("pfAvatarFile").addEventListener("change", async e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        showToast("正在上传头像...");
-        try {
-          const { path } = await uploadImageToGithub(file, "avatar", 400, true);
-          document.getElementById("pfAvatar").value = path;
-          updatePreviewBox("pfAvatarPreview", path, "无头像");
-          showToast("头像上传成功，点击「保存并发布」生效");
-        } catch (err) {
-          showToast("上传失败：" + err.message, 4500);
-        } finally {
-          e.target.value = "";
-        }
-      });
-
-      document.getElementById("profileForm").addEventListener("submit", async e => {
-        e.preventDefault();
-        const btn = document.getElementById("pfSubmitBtn");
-        btn.disabled = true;
-        btn.innerHTML = "<span>发布中...</span>";
-
-        const prevHero = structuredClone(appData.hero);
-        const prevProfile = structuredClone(appData.profile);
-
-        appData.hero = {
-          kicker: document.getElementById("pfHeroKicker").value.trim(),
-          title: document.getElementById("pfHeroTitle").value.trim(),
-          enTitle: document.getElementById("pfHeroEn").value.trim(),
-          caption: document.getElementById("pfHeroCaption").value.trim(),
-          image: document.getElementById("pfHeroImage").value.trim()
-        };
-
-        appData.profile = {
-          nickname: document.getElementById("pfNickname").value.trim(),
-          steamText: document.getElementById("pfSteamText").value.trim(),
-          steamUrl: document.getElementById("pfSteamUrl").value.trim(),
-          avatar: document.getElementById("pfAvatar").value.trim(),
-          bio: document.getElementById("pfBio").value.trim(),
-          tags: splitTags(document.getElementById("pfTags").value)
-        };
-
-        try {
-          await commitDataJson("Update hero and profile info");
-          setModalOpen("profileModal", false);
-          renderAll();
-          showToast("首页与名片已发布到 GitHub，约 30~60 秒后全网生效");
-        } catch (err) {
-          appData.hero = prevHero;
-          appData.profile = prevProfile;
-          showToast("保存失败：" + err.message, 4500);
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = "<span>保存并发布</span>";
         }
       });
 
@@ -3829,6 +3655,7 @@
     }
 
     bindEvents();
+    initHero();
     initScrollReveal();
     loadInitialData();
   </script>
