@@ -1,0 +1,92 @@
+{
+  "profile": {
+    "nickname": "Minamisawa Senri",
+    "steamText": "Steam 玩家主页",
+    "steamUrl": "https://steamcommunity.com/",
+    "avatar": "",
+    "bio": "这里是我的个人游戏档案室，用来记录玩过的每一段世界与故事。解锁右上角管理模式后，可以直接在这里修改简介与头像。",
+    "tags": [
+      "PC 主力",
+      "开放世界爱好者",
+      "剧情党",
+      "持续更新中"
+    ]
+  },
+  "games": [
+    {
+      "id": "witcher3",
+      "title": "巫师 3：狂猎",
+      "enTitle": "The Witcher 3: Wild Hunt",
+      "tier": "S",
+      "score": 9.3,
+      "platforms": ["PC"],
+      "status": "已通关",
+      "year": "2024",
+      "playtime": "80h+",
+      "genres": ["开放世界", "RPG", "剧情向"],
+      "cover": "",
+      "accent": "linear-gradient(135deg, #3c2f5c 0%, #8a4267 55%, #d67a63 100%)",
+      "shortReview": "十分优秀的开放世界游戏，唯有部分机制太过古老。",
+      "longReview": [
+        "十分优秀的开放世界游戏，主线叙事与支线任务的打磨都非常出色，探索体验极具沉浸感。",
+        "美中不足的是部分操作手感与早期设计的交互机制如今显得有些古老，但整体依然瑕不掩瑜。"
+      ]
+    },
+    {
+      "id": "gta5",
+      "title": "侠盗猎车手 V",
+      "enTitle": "Grand Theft Auto V",
+      "tier": "B",
+      "score": 7.6,
+      "platforms": ["PC"],
+      "status": "已通关",
+      "year": "2024",
+      "playtime": "60h+",
+      "genres": ["开放世界", "动作冒险", "沙盒"],
+      "cover": "",
+      "accent": "linear-gradient(135deg, #1d4e78 0%, #3a8fb7 55%, #7ec8c9 100%)",
+      "shortReview": "可以体验到正常生活做不到的事，但是bug太多，官方运营不上心。",
+      "longReview": [
+        "自由度很高的现代都市沙盒，能体验到现实生活里完全做不到的各种玩法。",
+        "可惜游戏内的 Bug 较多，加上官方长期运营不上心，明显影响了整体体验。"
+      ]
+    },
+    {
+      "id": "sample-a",
+      "title": "示例作品 A（可在网页内直接编辑或删除）",
+      "enTitle": "Sample Entry A",
+      "tier": "A",
+      "score": 8.6,
+      "platforms": ["Switch", "PC"],
+      "status": "全成就",
+      "year": "2025",
+      "playtime": "42h",
+      "genres": ["剧情向", "文字冒险"],
+      "cover": "",
+      "accent": "linear-gradient(135deg, #5d5fef 0%, #8b6df0 55%, #f08cc8 100%)",
+      "shortReview": "A 级占位示例，点击右上角小锁登录后可以直接修改内容或上传封面图。",
+      "longReview": [
+        "解锁右上角管理员入口后，你可以在卡片上直接点编辑、上下调整顺序或删除。",
+        "上传的本地图片会自动压缩并保存到仓库的 images 文件夹中。"
+      ]
+    },
+    {
+      "id": "sample-c",
+      "title": "示例作品 C（可在网页内直接编辑或删除）",
+      "enTitle": "Sample Entry C",
+      "tier": "C",
+      "score": 6.2,
+      "platforms": ["手机"],
+      "status": "坑了",
+      "year": "2023",
+      "playtime": "8h",
+      "genres": ["动作冒险"],
+      "cover": "",
+      "accent": "linear-gradient(135deg, #4b5563 0%, #64748b 55%, #94a3b8 100%)",
+      "shortReview": "C 级占位示例，不需要时可以在管理模式中一键删除。",
+      "longReview": [
+        "用来记录玩到一半弃坑或觉得未达预期的作品。"
+      ]
+    }
+  ]
+}
