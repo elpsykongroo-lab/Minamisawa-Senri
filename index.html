@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minamisawa Senri · GAME ARCHIVE</title>
+  <title>Minamisawa Senri的游戏生涯 · GAME ARCHIVE</title>
   <script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
@@ -457,7 +457,7 @@
     }
 
     .profile-top {
-      padding-bottom: 32px;
+      padding-bottom: 28px;
     }
 
     .profile-info {
@@ -469,21 +469,12 @@
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
 
     .profile-name {
-      font-size: 36px;
+      font-size: 40px;
       line-height: 1.2;
-      letter-spacing: 0.02em;
-    }
-
-    .profile-bio {
-      font-size: 15px;
-      color: var(--ink-soft);
-      line-height: 1.85;
-      max-width: 860px;
-      white-space: pre-line;
+      letter-spacing: 0.03em;
     }
 
     .label-black {
@@ -511,40 +502,54 @@
     }
 
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: block;
       border-top: 1.5px solid #000;
     }
 
     .stat-cell {
-      padding: 22px 24px;
-      border-right: 1.5px solid #000;
+      padding: 36px 28px;
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    .stat-cell:last-child {
-      border-right: none;
+    .stat-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .stat-code {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--ink-muted);
-      letter-spacing: 0.14em;
+      letter-spacing: 0.18em;
+    }
+
+    .stat-label {
+      font-size: 24px;
+      font-weight: 800;
+      color: #000;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-num-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
     }
 
     .stat-value {
-      font-size: 38px;
-      line-height: 1.05;
+      font-size: 72px;
+      line-height: 1;
       font-weight: 700;
       color: #000;
     }
 
-    .stat-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-soft);
+    .stat-unit {
+      font-size: 15px;
+      color: var(--ink-muted);
+      letter-spacing: 0.14em;
     }
 
     .section-block {
@@ -2086,18 +2091,18 @@
       .profile-name {
         font-size: 26px;
       }
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .stat-cell {
+        padding: 22px 16px;
+        gap: 16px;
       }
-      .stat-cell:nth-child(2) {
-        border-right: none;
-      }
-      .stat-cell:nth-child(1),
-      .stat-cell:nth-child(2) {
-        border-bottom: 1.5px solid #000;
+      .stat-label {
+        font-size: 18px;
       }
       .stat-value {
-        font-size: 28px;
+        font-size: 50px;
+      }
+      .stat-unit {
+        font-size: 12px;
       }
       .subheader-wipe {
         font-size: min(10vw, 38px);
@@ -2202,8 +2207,8 @@
     <section class="section-block" id="showcaseSection">
       <div class="section-top-bar">
         <header class="subheader" data-reveal="1">
-          <h2 class="en"><span class="subheader-wipe">SHOWCASE</span></h2>
-          <div class="subheader-sub scramble-text" data-text="精选封面墙">精选封面墙</div>
+          <h2 class="en"><span class="subheader-wipe">Titles Played</span></h2>
+          <div class="subheader-sub scramble-text" data-text="玩过的作品">玩过的作品</div>
         </header>
       </div>
 
@@ -2444,8 +2449,7 @@
 
     const DEFAULT_DATA = {
       profile: {
-        nickname: "Minamisawa Senri",
-        bio: "这里是我的个人游戏档案室，用来记录玩过的每一段世界与故事。"
+        nickname: "Minamisawa Senri"
       },
       games: [
         {
@@ -2930,41 +2934,29 @@
       const p = appData.profile;
       const games = appData.games;
       const total = games.length;
-      const cleared = games.filter(g => g.status === "已通关" || g.status === "全成就").length;
-      const avg = total ? (games.reduce((s, g) => s + Number(g.score || 0), 0) / total).toFixed(1) : "0.0";
-      const sCount = games.filter(g => g.tier === "S").length;
+      const baseName = p.nickname || "Minamisawa Senri";
+      const displayTitle = baseName.endsWith("的游戏生涯") ? baseName : `${baseName}的游戏生涯`;
 
-      document.title = `${p.nickname || "PERSONAL"} · GAME ARCHIVE`;
+      document.title = `${displayTitle} · GAME ARCHIVE`;
 
       document.getElementById("profileCard").innerHTML = `
         <div class="profile-top">
           <div class="profile-info">
             <div class="profile-name-row">
-              <h2 class="profile-name mincho">${escapeHtml(p.nickname)}</h2>
+              <h2 class="profile-name mincho">${escapeHtml(displayTitle)}</h2>
             </div>
-            ${p.bio ? `<p class="profile-bio">${escapeHtml(p.bio)}</p>` : ""}
           </div>
         </div>
         <div class="stats-grid">
           <div class="stat-cell">
-            <span class="stat-code en">STAT 001</span>
-            <span class="stat-value en">${String(total).padStart(2, "0")}</span>
-            <span class="stat-label">累计收录作品</span>
-          </div>
-          <div class="stat-cell">
-            <span class="stat-code en">STAT 002</span>
-            <span class="stat-value en">${String(cleared).padStart(2, "0")}</span>
-            <span class="stat-label">已通关 / 全成就</span>
-          </div>
-          <div class="stat-cell">
-            <span class="stat-code en">STAT 003</span>
-            <span class="stat-value en">${avg}</span>
-            <span class="stat-label">个人平均评分</span>
-          </div>
-          <div class="stat-cell">
-            <span class="stat-code en">STAT 004</span>
-            <span class="stat-value en">${String(sCount).padStart(2, "0")}</span>
-            <span class="stat-label">S 级殿堂神作</span>
+            <div class="stat-meta">
+              <span class="stat-code en">STAT 001</span>
+              <span class="stat-label mincho">累计收录作品</span>
+            </div>
+            <div class="stat-num-group">
+              <span class="stat-value en">${String(total).padStart(2, "0")}</span>
+              <span class="stat-unit en">TITLES</span>
+            </div>
           </div>
         </div>
       `;
