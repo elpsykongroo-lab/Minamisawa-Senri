@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Minamisawa Senri的游戏生涯 · GAME ARCHIVE</title>
-  <script>
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=BkCldMlwaIBNVFkXiuO0BgESmOBdMzQ6E6FBLYri5lc38xTiFencHHu0KjW4yNlcH2c-BPN-h47XYCePSA_oSidJ0G0ouHcOcSP96Zvt4VX3WQ-6wpqstkzpTsiI-VzBZKBq7gefYdXyzIpa-zIU0hONcROaXYO1QVe_PKpsxmflAR1pTOX5qkpM-j93Y7MscUQR2Eck0wUkXgpxGr5AA3qd4selXy3fxhSPR-R2uCk93AodhR4zVJDkvaGdr8qVcndacCalSM_nn2xLPPXwLb4F4fF5dY3mrryxTL7wikYR8-ofvcQaQpZO3VueEsve" charset="UTF-8"></script><script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
@@ -477,30 +477,6 @@
       letter-spacing: 0.03em;
     }
 
-    .label-black {
-      display: inline-block;
-      background: #000;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1;
-      padding: 5px 9px;
-      border-radius: var(--r-tag);
-      letter-spacing: 0.04em;
-    }
-
-    .label-outline {
-      display: inline-block;
-      background: #fff;
-      color: #000;
-      border: 1.5px solid #000;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1;
-      padding: 4px 8px;
-      border-radius: var(--r-tag);
-    }
-
     .stats-grid {
       display: block;
       border-top: 1.5px solid #000;
@@ -625,40 +601,6 @@
       min-height: 1.6em;
     }
 
-    .showcase-shell {
-      position: relative;
-    }
-
-    .carousel-frame {
-      position: relative;
-      border: 1.5px solid #000;
-      border-radius: var(--r-media);
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .carousel-track {
-      display: flex;
-      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-      touch-action: pan-y;
-    }
-
-    .carousel-slide {
-      min-width: 100%;
-      display: grid;
-      grid-template-columns: 1.38fr 1fr;
-      cursor: pointer;
-    }
-
-    .slide-media {
-      position: relative;
-      background: var(--media);
-      aspect-ratio: 16 / 9;
-      min-height: 100%;
-      overflow: hidden;
-      border-right: 1.5px solid #000;
-    }
-
     .cover-box {
       position: relative;
       width: 100%;
@@ -689,12 +631,10 @@
       transition: transform 360ms ease;
     }
 
-    .carousel-slide:hover .cover-box img,
     .game-card:hover .cover-box img {
       transform: scale(1.05);
     }
 
-    .carousel-slide:hover .cover-box::before,
     .game-card:hover .cover-box::before {
       opacity: 0.2;
     }
@@ -753,115 +693,11 @@
       margin-top: 4px;
     }
 
-    .slide-body {
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: #fff;
-    }
-
-    .slide-top-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 2px dotted #000;
-    }
-
-    .slide-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .entry-no {
       font-size: 14px;
       font-weight: 700;
       color: #000;
       white-space: nowrap;
-    }
-
-    .slide-en {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .slide-title {
-      font-size: 30px;
-      line-height: 1.25;
-      margin-bottom: 16px;
-    }
-
-    .slide-quote {
-      margin-bottom: 18px;
-      line-height: 1.75;
-    }
-
-    .slide-quote span {
-      display: inline;
-      background: #000;
-      color: #fff;
-      padding: 3px 8px;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .slide-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 13px;
-      color: var(--ink-soft);
-      margin-bottom: 18px;
-    }
-
-    .slide-spec-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .slide-spec-label {
-      font-family: "Jost", sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-    }
-
-    .slide-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 16px;
-      border-top: 1.5px solid #000;
-      flex-wrap: wrap;
-    }
-
-    .score-display {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .score-big {
-      font-size: 32px;
-      line-height: 1;
-      font-weight: 700;
-    }
-
-    .score-den {
-      font-size: 13px;
-      color: var(--ink-muted);
     }
 
     .stars-row {
@@ -878,180 +714,62 @@
       display: block;
     }
 
-    .carousel-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 42px;
-      height: 42px;
-      border: 1.5px solid #000;
-      border-radius: var(--r-media);
-      background: #fff;
-      color: #000;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-      transition: background-color 200ms ease, color 200ms ease;
-    }
-
-    .carousel-nav-btn svg {
-      width: 28px;
-      height: 28px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      transition: transform 200ms ease;
-    }
-
-    .carousel-prev {
-      left: -21px;
-    }
-
-    .carousel-next {
-      right: -21px;
-    }
-
-    .carousel-prev:hover svg {
-      transform: translateX(-2px);
-    }
-
-    .carousel-next:hover svg {
-      transform: translateX(2px);
-    }
-
-    .carousel-nav-btn:hover {
-      background: #000;
-      color: #fff;
-    }
-
-    .gallerynav-wrap {
-      margin-top: 18px;
-      padding: 18px 20px;
-      background: var(--surface);
-      border-radius: var(--r-box);
-    }
-
-    .gallerynav-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .gallerynav {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 12px;
-    }
-
-    .gallerynav-btn {
-      appearance: none;
-      border: 1.5px solid transparent;
-      border-radius: var(--r-media);
-      background: var(--media);
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      padding: 0;
-      transition: border-color 200ms ease, box-shadow 200ms ease;
-    }
-
-    .gallerynav-btn .thumb-inner {
-      width: 100%;
-      height: 100%;
-      opacity: 0.4;
-      transition: opacity 200ms ease;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 6px;
-      color: #fff;
-      text-align: left;
-    }
-
-    .gallerynav-btn img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallerynav-btn .thumb-label {
-      position: relative;
-      z-index: 2;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.25;
-      background: rgba(0, 0, 0, 0.78);
-      padding: 2px 5px;
-      border-radius: 2px;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .gallerynav-btn:hover .thumb-inner,
-    .gallerynav-btn[data-active="1"] .thumb-inner {
-      opacity: 1;
-    }
-
-    .gallerynav-btn[data-active="1"] {
-      border-color: #000;
-      box-shadow: var(--glitch);
-    }
-
-    .platformtab {
+    .categorytab {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 16px;
       margin-bottom: 24px;
     }
 
-    .platformtab button {
-      border: none;
+    .categorytab button {
+      border: 1.5px solid #000;
       cursor: pointer;
       border-radius: var(--r-ctrl);
-      background: #000;
-      color: #fff;
-      min-height: 56px;
-      padding: 10px 14px;
+      background: #fff;
+      color: #000;
+      min-height: 58px;
+      padding: 10px 12px;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      transition: background-color 200ms ease, box-shadow 200ms ease;
+      gap: 3px;
+      transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
     }
 
-    .platformtab button .pt-en {
-      font-family: "Jost", sans-serif;
+    .categorytab button .ct-zh {
       font-size: 15px;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.15;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    .platformtab button .pt-sub {
+    .categorytab button .ct-en {
+      font-family: "Jost", sans-serif;
       font-size: 11px;
-      opacity: 0.75;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      opacity: 0.65;
     }
 
-    .platformtab button:hover .pt-en,
-    .platformtab button[data-active="1"] .pt-en {
+    .categorytab button:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .categorytab button:hover .ct-zh,
+    .categorytab button[data-active="1"] .ct-zh {
       text-decoration: none;
     }
 
-    .platformtab button::after {
+    .categorytab button:hover .ct-en,
+    .categorytab button[data-active="1"] .ct-en {
+      opacity: 0.78;
+    }
+
+    .categorytab button::after {
       content: "";
       display: block;
       width: 16px;
@@ -1069,54 +787,16 @@
       pointer-events: none;
     }
 
-    .platformtab button[data-active="1"]::after {
-      opacity: 1;
-      transform: translateY(50%) rotate(45deg);
-    }
-
-    .platformtab button[data-tab=""][data-active="1"] {
+    .categorytab button[data-active="1"] {
       background: #000;
+      color: #fff;
+      border-color: #000;
       box-shadow: var(--glitch);
     }
 
-    .platformtab button[data-tab="PC"]:hover,
-    .platformtab button[data-tab="PC"][data-active="1"] {
-      background: #171d25;
-    }
-
-    .platformtab button[data-tab="PC"][data-active="1"]::after {
-      border-right-color: #171d25;
-      border-bottom-color: #171d25;
-    }
-
-    .platformtab button[data-tab="Switch"]:hover,
-    .platformtab button[data-tab="Switch"][data-active="1"] {
-      background: #e60012;
-    }
-
-    .platformtab button[data-tab="Switch"][data-active="1"]::after {
-      border-right-color: #e60012;
-      border-bottom-color: #e60012;
-    }
-
-    .platformtab button[data-tab="PS"]:hover,
-    .platformtab button[data-tab="PS"][data-active="1"] {
-      background: #0248a0;
-    }
-
-    .platformtab button[data-tab="PS"][data-active="1"]::after {
-      border-right-color: #0248a0;
-      border-bottom-color: #0248a0;
-    }
-
-    .platformtab button[data-tab="手机"]:hover,
-    .platformtab button[data-tab="手机"][data-active="1"] {
-      background: #107c10;
-    }
-
-    .platformtab button[data-tab="手机"][data-active="1"]::after {
-      border-right-color: #107c10;
-      border-bottom-color: #107c10;
+    .categorytab button[data-active="1"]::after {
+      opacity: 1;
+      transform: translateY(50%) rotate(45deg);
     }
 
     .view-switch {
@@ -2013,18 +1693,14 @@
       .hero__mystery {
         font-size: 34px;
       }
-      .carousel-slide {
-        grid-template-columns: 1fr;
+      .categorytab {
+        gap: 10px;
       }
-      .slide-media {
-        border-right: none;
-        border-bottom: 1.5px solid #000;
+      .categorytab button .ct-zh {
+        font-size: 14px;
       }
-      .carousel-prev {
-        left: 10px;
-      }
-      .carousel-next {
-        right: 10px;
+      .categorytab button .ct-en {
+        font-size: 10px;
       }
     }
 
@@ -2107,19 +1783,12 @@
       .subheader-wipe {
         font-size: min(10vw, 38px);
       }
-      .slide-body {
-        padding: 20px;
-      }
-      .slide-title {
-        font-size: 23px;
-      }
-      .gallerynav {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-      }
-      .platformtab {
-        grid-template-columns: repeat(3, 1fr);
+      .categorytab {
+        grid-template-columns: repeat(2, 1fr);
         gap: 10px;
+      }
+      .categorytab button:first-child {
+        grid-column: 1 / -1;
       }
       .tier-row {
         grid-template-columns: 1fr;
@@ -2204,35 +1873,6 @@
 
     <header class="profile-section" id="profileCard"></header>
 
-    <section class="section-block" id="showcaseSection">
-      <div class="section-top-bar">
-        <header class="subheader" data-reveal="1">
-          <h2 class="en"><span class="subheader-wipe">Titles Played</span></h2>
-          <div class="subheader-sub scramble-text" data-text="玩过的作品">玩过的作品</div>
-        </header>
-      </div>
-
-      <div class="showcase-shell" id="carouselWrapper">
-        <button class="carousel-nav-btn carousel-prev" id="prevBtn" aria-label="上一张">
-          <svg viewBox="0 0 40 40"><path d="M25,10L15,20,25,30" /></svg>
-        </button>
-        <div class="carousel-frame">
-          <div class="carousel-track" id="carouselTrack"></div>
-        </div>
-        <button class="carousel-nav-btn carousel-next" id="nextBtn" aria-label="下一张">
-          <svg viewBox="0 0 40 40"><path d="M15,10L25,20,15,30" /></svg>
-        </button>
-
-        <div class="gallerynav-wrap">
-          <div class="gallerynav-head">
-            <span class="en">INDEX THUMBNAILS</span>
-            <span>自动轮播 · 点击缩略图直达或左右滑动</span>
-          </div>
-          <nav class="gallerynav" id="galleryNav"></nav>
-        </div>
-      </div>
-    </section>
-
     <section class="section-block" id="archiveSection">
       <div class="section-top-bar">
         <header class="subheader" data-reveal="1">
@@ -2245,12 +1885,12 @@
         </div>
       </div>
 
-      <nav class="platformtab" id="platformTab">
-        <button type="button" data-tab="" data-active="1"><span class="pt-en">ALL</span><span class="pt-sub">全部平台</span></button>
-        <button type="button" data-tab="PC"><span class="pt-en">PC</span><span class="pt-sub">Steam / 桌面</span></button>
-        <button type="button" data-tab="Switch"><span class="pt-en">SWITCH</span><span class="pt-sub">Nintendo</span></button>
-        <button type="button" data-tab="PS"><span class="pt-en">PS</span><span class="pt-sub">PlayStation</span></button>
-        <button type="button" data-tab="手机"><span class="pt-en">MOBILE</span><span class="pt-sub">移动平台</span></button>
+      <nav class="categorytab" id="categoryTab">
+        <button type="button" data-tab="" data-active="1"><span class="ct-zh">全部种类</span><span class="ct-en">ALL GENRES</span></button>
+        <button type="button" data-tab="视觉小说"><span class="ct-zh">视觉小说</span><span class="ct-en">VISUAL NOVEL</span></button>
+        <button type="button" data-tab="开放世界"><span class="ct-zh">开放世界</span><span class="ct-en">OPEN WORLD</span></button>
+        <button type="button" data-tab="射击游戏"><span class="ct-zh">射击游戏</span><span class="ct-en">SHOOTER</span></button>
+        <button type="button" data-tab="独立游戏"><span class="ct-zh">独立游戏</span><span class="ct-en">INDIE</span></button>
       </nav>
 
       <div class="controls-panel">
@@ -2259,24 +1899,14 @@
             <span class="search-icon">
               <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.2-4.2" /></svg>
             </span>
-            <input type="text" id="searchInput" placeholder="搜索游戏名、原名、标签或短评关键词..." />
+            <input type="text" id="searchInput" placeholder="搜索游戏名、原名、种类或短评关键词..." />
           </div>
-          <select class="filter-select" id="statusFilter">
-            <option value="">全部状态</option>
-            <option value="已通关">已通关</option>
-            <option value="全成就">全成就</option>
-            <option value="游玩中">游玩中</option>
-            <option value="坑了">坑了</option>
-          </select>
-          <select class="filter-select" id="genreFilter">
-            <option value="">全部类型</option>
-          </select>
           <select class="filter-select" id="tierFilter">
-            <option value="">全部分级</option>
-            <option value="S">S 级</option>
-            <option value="A">A 级</option>
-            <option value="B">B 级</option>
-            <option value="C">C 级</option>
+            <option value="">全部等级</option>
+            <option value="S">S 级（殿堂神作）</option>
+            <option value="A">A 级（强烈推荐）</option>
+            <option value="B">B 级（值得一玩）</option>
+            <option value="C">C 级（见仁见智）</option>
           </select>
           <button type="button" class="reset-btn" id="resetBtn">重置筛选</button>
         </div>
@@ -2394,17 +2024,17 @@
               <input type="text" id="gmPlaytime" placeholder="例如：65h" />
             </div>
             <div class="form-field full">
-              <label>游玩平台（可多选）</label>
+              <label>游戏种类（可多选，对应上方分类标签）</label>
               <div class="checkbox-group">
-                <label class="checkbox-item"><input type="checkbox" name="gmPlatform" value="PC" /> PC</label>
-                <label class="checkbox-item"><input type="checkbox" name="gmPlatform" value="Switch" /> Switch</label>
-                <label class="checkbox-item"><input type="checkbox" name="gmPlatform" value="PS" /> PS</label>
-                <label class="checkbox-item"><input type="checkbox" name="gmPlatform" value="手机" /> 手机</label>
+                <label class="checkbox-item"><input type="checkbox" name="gmCategory" value="视觉小说" /> 视觉小说</label>
+                <label class="checkbox-item"><input type="checkbox" name="gmCategory" value="开放世界" /> 开放世界</label>
+                <label class="checkbox-item"><input type="checkbox" name="gmCategory" value="射击游戏" /> 射击游戏</label>
+                <label class="checkbox-item"><input type="checkbox" name="gmCategory" value="独立游戏" /> 独立游戏</label>
               </div>
             </div>
             <div class="form-field full">
-              <label for="gmGenres">类型标签（用逗号分隔）</label>
-              <input type="text" id="gmGenres" placeholder="例如：开放世界, RPG, 剧情向" />
+              <label for="gmExtraTags">补充标签（选填，用逗号分隔）</label>
+              <input type="text" id="gmExtraTags" placeholder="例如：RPG, 剧情向, 悬疑" />
             </div>
             <div class="form-field full">
               <label for="gmCover">封面图（支持本地选图自动上传）</label>
@@ -2446,6 +2076,7 @@
     };
 
     const STORAGE_KEY = "ms_gallery_gh_auth";
+    const MAIN_CATEGORIES = ["视觉小说", "开放世界", "射击游戏", "独立游戏"];
 
     const DEFAULT_DATA = {
       profile: {
@@ -2458,7 +2089,6 @@
           enTitle: "The Witcher 3: Wild Hunt",
           tier: "S",
           score: 9.3,
-          platforms: ["PC"],
           status: "已通关",
           year: "2024",
           playtime: "80h+",
@@ -2477,7 +2107,6 @@
           enTitle: "Grand Theft Auto V",
           tier: "B",
           score: 7.6,
-          platforms: ["PC"],
           status: "已通关",
           year: "2024",
           playtime: "60h+",
@@ -2505,9 +2134,7 @@
     let isAdmin = false;
     let hasUnsavedOrder = false;
     let currentView = "tier";
-    let selectedPlatform = "";
-    let currentSlide = 0;
-    let carouselTimer = null;
+    let selectedCategory = "";
     let toastTimer = null;
     let heroAnimated = false;
     const imagePreviewMap = {};
@@ -2962,142 +2589,28 @@
       `;
     }
 
-    function renderCarousel() {
-      const track = document.getElementById("carouselTrack");
-      const nav = document.getElementById("galleryNav");
-      const games = appData.games;
-
-      if (!games.length) {
-        track.innerHTML = `<div class="empty-state" style="min-width:100%;border:none;">暂未收录游戏记录</div>`;
-        nav.innerHTML = "";
-        clearInterval(carouselTimer);
-        return;
-      }
-
-      track.innerHTML = games.map((game, idx) => `
-        <article class="carousel-slide" data-id="${escapeHtml(game.id)}">
-          <div class="slide-media">${renderCoverHtml(game, idx)}</div>
-          <div class="slide-body">
-            <div>
-              <div class="slide-top-meta">
-                <div class="slide-badges">
-                  <span class="tier-badge tier-${escapeHtml(game.tier)}">TIER ${escapeHtml(game.tier)}</span>
-                  <span class="status-badge status-${escapeHtml(game.status)}">${escapeHtml(game.status)}</span>
-                </div>
-                <span class="entry-no en">${formatNo(idx)}</span>
-              </div>
-              <div class="slide-en en">${escapeHtml(game.enTitle || "RECORD ENTRY")}</div>
-              <h3 class="slide-title mincho">${escapeHtml(game.title)}</h3>
-              <p class="slide-quote"><span>${escapeHtml(game.shortReview)}</span></p>
-              <div class="slide-specs">
-                <span class="slide-spec-item"><span class="slide-spec-label">PLATFORM</span>${escapeHtml((game.platforms || []).join(" / ") || "-")}</span>
-                ${game.year ? `<span class="slide-spec-item"><span class="slide-spec-label">YEAR</span><span class="en">${escapeHtml(game.year)}</span></span>` : ""}
-                ${game.playtime ? `<span class="slide-spec-item"><span class="slide-spec-label">TIME</span><span class="en">${escapeHtml(game.playtime)}</span></span>` : ""}
-              </div>
-              <div class="card-tags">
-                ${(game.genres || []).map(g => `<span class="label-outline">${escapeHtml(g)}</span>`).join("")}
-              </div>
-            </div>
-            <div class="slide-footer">
-              <div class="score-display">
-                <span class="score-big en">${Number(game.score || 0).toFixed(1)}</span>
-                <span class="score-den en">/ 10</span>
-                ${renderStarIcons(game.score)}
-              </div>
-              <button class="btn btn--compact" type="button">
-                <span>查看详细长评</span>
-                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-
-      nav.innerHTML = games.map((g, idx) => {
-        const thumbSrc = resolveImgSrc(g.cover);
-        return `
-          <button type="button" class="gallerynav-btn" data-index="${idx}" data-active="${idx === 0 ? "1" : "0"}" aria-label="切换到 ${escapeHtml(g.title)}">
-            <div class="thumb-inner">
-              ${thumbSrc ? `<img src="${escapeHtml(thumbSrc)}" data-orig="${escapeHtml(g.cover)}" alt="${escapeHtml(g.title)}" loading="lazy" onerror="handleImgFallback(this)" />` : ""}
-              <span class="thumb-label">${formatNo(idx)} ${escapeHtml(g.title)}</span>
-            </div>
-          </button>
-        `;
-      }).join("");
-
-      track.querySelectorAll(".carousel-slide").forEach(el => {
-        el.addEventListener("click", () => openReviewModal(el.dataset.id));
-      });
-
-      nav.querySelectorAll(".gallerynav-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          goToSlide(Number(btn.dataset.index));
-          restartAutoplay();
-        });
-      });
-
-      goToSlide(Math.min(currentSlide, games.length - 1));
-      restartAutoplay();
-    }
-
-    function goToSlide(index) {
-      const len = appData.games.length;
-      if (!len) return;
-      currentSlide = (index + len) % len;
-      document.getElementById("carouselTrack").style.transform = `translateX(-${currentSlide * 100}%)`;
-      document.querySelectorAll("#galleryNav .gallerynav-btn").forEach((btn, idx) => {
-        btn.setAttribute("data-active", idx === currentSlide ? "1" : "0");
-      });
-    }
-
-    function restartAutoplay() {
-      clearInterval(carouselTimer);
-      if (appData.games.length > 1) {
-        carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
-      }
-    }
-
-    function populateGenres() {
-      const select = document.getElementById("genreFilter");
-      const currentVal = select.value;
-      const genreSet = new Set();
-      appData.games.forEach(g => (g.genres || []).forEach(tag => genreSet.add(tag)));
-      select.innerHTML = `<option value="">全部类型</option>`;
-      [...genreSet].forEach(genre => {
-        const opt = document.createElement("option");
-        opt.value = genre;
-        opt.textContent = genre;
-        select.appendChild(opt);
-      });
-      if ([...genreSet].includes(currentVal)) {
-        select.value = currentVal;
-      }
-    }
-
     function getFilteredGames() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const status = document.getElementById("statusFilter").value;
-      const genre = document.getElementById("genreFilter").value;
       const tier = document.getElementById("tierFilter").value;
 
       return appData.games
         .map((game, idx) => ({ game, idx }))
         .filter(({ game: g }) => {
+          const genres = Array.isArray(g.genres) ? g.genres : [];
           const matchQ = !q ||
             (g.title || "").toLowerCase().includes(q) ||
             (g.enTitle || "").toLowerCase().includes(q) ||
             (g.shortReview || "").toLowerCase().includes(q) ||
-            (g.genres || []).some(t => t.toLowerCase().includes(q));
-          const matchPlatform = !selectedPlatform || (g.platforms || []).includes(selectedPlatform);
-          const matchStatus = !status || g.status === status;
-          const matchGenre = !genre || (g.genres || []).includes(genre);
+            genres.some(t => t.toLowerCase().includes(q));
+          const matchCategory = !selectedCategory || genres.includes(selectedCategory);
           const matchTier = !tier || g.tier === tier;
-          return matchQ && matchPlatform && matchStatus && matchGenre && matchTier;
+          return matchQ && matchCategory && matchTier;
         });
     }
 
     function renderGameCard(entry) {
       const { game, idx } = entry;
+      const metaParts = [game.year, game.playtime].filter(Boolean);
       const adminHtml = isAdmin
         ? `
           <div class="card-admin-actions">
@@ -3124,11 +2637,7 @@
               <span class="status-badge status-${escapeHtml(game.status)}">${escapeHtml(game.status)}</span>
             </div>
             <h3 class="card-title mincho">${escapeHtml(game.title)}</h3>
-            <div class="card-meta en">
-              <span>${escapeHtml((game.platforms || []).join(" / "))}</span>
-              ${game.year ? `<span>/</span><span>${escapeHtml(game.year)}</span>` : ""}
-              ${game.playtime ? `<span>/</span><span>${escapeHtml(game.playtime)}</span>` : ""}
-            </div>
+            ${metaParts.length ? `<div class="card-meta en">${metaParts.map(m => `<span>${escapeHtml(m)}</span>`).join("<span>/</span>")}</div>` : ""}
             <p class="card-short">${escapeHtml(game.shortReview)}</p>
             <div class="card-tags">
               ${(game.genres || []).map(t => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("")}
@@ -3195,7 +2704,7 @@
       const list = getFilteredGames();
 
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state">没有找到符合条件的游戏记录，试试重置筛选条件。</div>`;
+        container.innerHTML = `<div class="empty-state">没有找到符合条件的游戏记录，试试切换种类或重置筛选条件。</div>`;
         return;
       }
 
@@ -3261,8 +2770,6 @@
     function renderAll() {
       renderAdminBar();
       renderProfile();
-      populateGenres();
-      renderCarousel();
       renderLibrary();
     }
 
@@ -3299,14 +2806,12 @@
         <dl class="spec-dl">
           <dt>个人评分</dt>
           <dd><strong class="en" style="font-size:18px;">${Number(game.score || 0).toFixed(1)} / 10</strong> ${renderStarIcons(game.score)}</dd>
-          <dt>游玩平台</dt>
-          <dd>${escapeHtml((game.platforms || []).join(" / ") || "-")}</dd>
+          <dt>游戏种类</dt>
+          <dd>${(game.genres || []).length ? game.genres.map(t => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("") : "-"}</dd>
           <dt>游玩年份</dt>
           <dd class="en">${escapeHtml(game.year || "-")}</dd>
           <dt>游玩时长</dt>
           <dd class="en">${escapeHtml(game.playtime || "-")}</dd>
-          <dt>类型标签</dt>
-          <dd>${(game.genres || []).length ? game.genres.map(t => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("") : "-"}</dd>
         </dl>
 
         <div class="modal-short-box mincho">${escapeHtml(game.shortReview)}</div>
@@ -3379,17 +2884,18 @@
       document.getElementById("gmStatus").value = game ? game.status : "已通关";
       document.getElementById("gmYear").value = game ? (game.year || "") : String(new Date().getFullYear());
       document.getElementById("gmPlaytime").value = game ? (game.playtime || "") : "";
-      document.getElementById("gmGenres").value = game ? (game.genres || []).join(", ") : "";
       document.getElementById("gmCover").value = game ? (game.cover || "") : "";
       document.getElementById("gmShort").value = game ? (game.shortReview || "") : "";
       document.getElementById("gmLong").value = game
         ? (Array.isArray(game.longReview) ? game.longReview.join("\n") : (game.longReview || ""))
         : "";
 
-      const platforms = game ? (game.platforms || []) : ["PC"];
-      document.querySelectorAll('input[name="gmPlatform"]').forEach(cb => {
-        cb.checked = platforms.includes(cb.value);
+      const genres = game && Array.isArray(game.genres) ? game.genres : [];
+      document.querySelectorAll('input[name="gmCategory"]').forEach(cb => {
+        cb.checked = genres.includes(cb.value);
       });
+      const extraTags = genres.filter(t => !MAIN_CATEGORIES.includes(t));
+      document.getElementById("gmExtraTags").value = extraTags.join(", ");
 
       updatePreviewBox("gmCoverPreview", game ? game.cover : "", "暂无封面预览");
       setModalOpen("gameModal", true);
@@ -3411,58 +2917,26 @@
         document.getElementById("heroSpoiler").classList.add("revealed");
       });
 
-      document.getElementById("prevBtn").addEventListener("click", e => {
-        e.stopPropagation();
-        goToSlide(currentSlide - 1);
-        restartAutoplay();
-      });
-
-      document.getElementById("nextBtn").addEventListener("click", e => {
-        e.stopPropagation();
-        goToSlide(currentSlide + 1);
-        restartAutoplay();
-      });
-
-      const wrapper = document.getElementById("carouselWrapper");
-      wrapper.addEventListener("mouseenter", () => clearInterval(carouselTimer));
-      wrapper.addEventListener("mouseleave", restartAutoplay);
-
-      let startX = 0;
-      wrapper.addEventListener("touchstart", e => {
-        startX = e.touches[0].clientX;
-        clearInterval(carouselTimer);
-      }, { passive: true });
-
-      wrapper.addEventListener("touchend", e => {
-        const diff = e.changedTouches[0].clientX - startX;
-        if (Math.abs(diff) > 40) {
-          goToSlide(diff > 0 ? currentSlide - 1 : currentSlide + 1);
-        }
-        restartAutoplay();
-      }, { passive: true });
-
-      document.querySelectorAll("#platformTab button").forEach(btn => {
+      document.querySelectorAll("#categoryTab button").forEach(btn => {
         btn.addEventListener("click", () => {
-          selectedPlatform = btn.dataset.tab;
-          document.querySelectorAll("#platformTab button").forEach(b => {
+          selectedCategory = btn.dataset.tab;
+          document.querySelectorAll("#categoryTab button").forEach(b => {
             b.setAttribute("data-active", b === btn ? "1" : "0");
           });
           renderLibrary();
         });
       });
 
-      ["searchInput", "statusFilter", "genreFilter", "tierFilter"].forEach(id => {
+      ["searchInput", "tierFilter"].forEach(id => {
         document.getElementById(id).addEventListener("input", renderLibrary);
         document.getElementById(id).addEventListener("change", renderLibrary);
       });
 
       document.getElementById("resetBtn").addEventListener("click", () => {
         document.getElementById("searchInput").value = "";
-        document.getElementById("statusFilter").value = "";
-        document.getElementById("genreFilter").value = "";
         document.getElementById("tierFilter").value = "";
-        selectedPlatform = "";
-        document.querySelectorAll("#platformTab button").forEach(b => {
+        selectedCategory = "";
+        document.querySelectorAll("#categoryTab button").forEach(b => {
           b.setAttribute("data-active", b.dataset.tab === "" ? "1" : "0");
         });
         renderLibrary();
@@ -3582,7 +3056,10 @@
 
         const id = document.getElementById("gmId").value || `game-${Date.now()}`;
         const existingIdx = appData.games.findIndex(g => g.id === id);
-        const platforms = [...document.querySelectorAll('input[name="gmPlatform"]:checked')].map(cb => cb.value);
+        const existingGame = existingIdx >= 0 ? appData.games[existingIdx] : null;
+        const checkedCategories = [...document.querySelectorAll('input[name="gmCategory"]:checked')].map(cb => cb.value);
+        const extraTags = splitTags(document.getElementById("gmExtraTags").value);
+        const mergedGenres = [...new Set([...checkedCategories, ...extraTags])];
         const longLines = document.getElementById("gmLong").value
           .split(/\r?\n/)
           .map(s => s.trim())
@@ -3594,13 +3071,13 @@
           enTitle: document.getElementById("gmEnTitle").value.trim(),
           tier: document.getElementById("gmTier").value,
           score: Number(document.getElementById("gmScore").value || 0),
-          platforms: platforms.length ? platforms : ["PC"],
+          platforms: existingGame && Array.isArray(existingGame.platforms) ? existingGame.platforms : [],
           status: document.getElementById("gmStatus").value,
           year: document.getElementById("gmYear").value.trim(),
           playtime: document.getElementById("gmPlaytime").value.trim(),
-          genres: splitTags(document.getElementById("gmGenres").value),
+          genres: mergedGenres,
           cover: document.getElementById("gmCover").value.trim(),
-          accent: existingIdx >= 0 ? (appData.games[existingIdx].accent || "") : "",
+          accent: existingGame ? (existingGame.accent || "") : "",
           shortReview: document.getElementById("gmShort").value.trim(),
           longReview: longLines
         };
