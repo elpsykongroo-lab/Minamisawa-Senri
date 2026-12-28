@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我的游戏生涯 · GAME ARCHIVE</title>
-  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=tyjK5ArUZjEYRQD-Vq-ZuVSOG2JZAF0EZZnPa-dbs2MBVSvWfaDjZex2Le55SzdG1TbfEzsJKWSc7mv5QBzpTe3nGqkVc1-Dqk_YIKCgVqIo79vSc2rCcnUkkNdON4IRfPtBlaem1gRs_O6QaFNUhuvrFHlPoH-6QBu2EGYj9BReeHl35-zbfXRPg361KPRga67-OW310sjhdcXDzhnVPxkJwhtckSdQEktMsjJCBX8XCk5xvrAo9XUwaiMpbK9vtwPZOcX3R0SXlSb2PAhIyz4gnKYRVnpJ8bgbmMKWoITjmLiJ-tN2cPivsu50T2Vz" charset="UTF-8"></script><script>
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=dUCtT9zbxo69Iweo4NcHUIcmmBm_bea6G-DhpHn-qnwVul6QeJ0-Pis8KWRPrAnUODNBhbEYTa4PyMORsNaoyOf-E179UY7uIRb4Y0JtniNO63Q7033OTpCKHDxi7WcJ-5coxAWpWG3mBOUCM47gnxoUyBsyqsh-4SHibN5GiE5hM_apxc0Lz4CyOCprJ25_4e0yY4bYfXh5KFdXCBxiCEhrGUHqw6SVyphYOhPVIXsEsGbJxMZ3F2Fc7998o4e65VAne8Or93oMxKtViB3h7SPlyL-g1U3M8XvzWVCDdHhNUKYinUwOx84AiEFFpvmr" charset="UTF-8"></script><script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
@@ -1430,27 +1430,9 @@
       transform: rotate(90deg);
     }
 
-    .modal-cover {
-      aspect-ratio: 16 / 9;
-      max-height: 300px;
-      flex-shrink: 0;
-      border-bottom: 1.5px solid #000;
-      background: var(--media);
-      position: relative;
-    }
-
     .modal-content {
       padding: 28px 32px 34px;
       overflow-y: auto;
-    }
-
-    .modal-header-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-      padding-right: 48px;
     }
 
     .modal-title {
@@ -1466,63 +1448,362 @@
       margin-bottom: 20px;
     }
 
-    .spec-dl {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      border-top: 1.5px solid #000;
-      margin-bottom: 20px;
+    /* ==================== Full-Screen Detail Page ==================== */
+    .detail-page {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 1100;
+      display: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .spec-dl dt,
-    .spec-dl dd {
-      padding: 10px 12px;
+    .detail-page.open {
+      display: block;
+      animation: detailFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes detailFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .detail-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid #000;
+    }
+
+    .detail-topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .detail-back-btn {
+      appearance: none;
+      border: 1.5px solid #000;
+      background: #fff;
+      color: #000;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: var(--r-ctrl);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .detail-back-btn svg {
+      transition: transform 200ms ease;
+    }
+
+    .detail-back-btn:hover {
+      background: #000;
+      color: #fff;
+      box-shadow: var(--glitch);
+    }
+
+    .detail-back-btn:hover svg {
+      transform: translateX(-3px);
+    }
+
+    .detail-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .detail-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 44px 48px 96px;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .detail-aside {
+      position: sticky;
+      top: 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .detail-cover-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid #000;
+      border-radius: var(--r-media);
+      overflow: hidden;
+      background: var(--media);
+      box-shadow: var(--glitch);
+    }
+
+    .detail-cover-wrap.is-zoomable {
+      cursor: zoom-in;
+    }
+
+    .detail-cover-wrap.is-zoomable:hover .cover-box img {
+      transform: scale(1.04);
+    }
+
+    .detail-cover-wrap.is-zoomable:hover .cover-box::before {
+      opacity: 0.16;
+    }
+
+    .detail-zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.86);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--r-tag);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.85;
+      transition: opacity 200ms ease;
+      pointer-events: none;
+    }
+
+    .detail-cover-wrap:hover .detail-zoom-hint {
+      opacity: 1;
+    }
+
+    .detail-score-card {
+      border: 1.5px solid #000;
+      border-radius: var(--r-media);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .detail-score-head {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px solid #000;
+      background: var(--surface);
+    }
+
+    .detail-score-num {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .detail-score-big {
+      font-size: 38px;
+      line-height: 1;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .detail-score-den {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .detail-score-stars {
+      padding: 12px 20px;
       border-bottom: 1.5px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .detail-spec-dl {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+    }
+
+    .detail-spec-dl dt,
+    .detail-spec-dl dd {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-soft);
       font-size: 14px;
     }
 
-    .spec-dl dt {
-      font-weight: 700;
-      background: var(--surface);
-      color: #000;
+    .detail-spec-dl dt:last-of-type,
+    .detail-spec-dl dd:last-of-type {
+      border-bottom: none;
     }
 
-    .spec-dl dd {
-      color: var(--ink-soft);
+    .detail-spec-dl dt {
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: #fff;
+    }
+
+    .detail-spec-dl dd {
+      color: #000;
+      font-weight: 600;
+    }
+
+    .detail-article {
+      min-width: 0;
+    }
+
+    .detail-tier-row {
       display: flex;
       align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .modal-short-box {
+    .detail-title {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.22;
+      color: #000;
+      margin-bottom: 8px;
+    }
+
+    .detail-en {
+      font-size: 16px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 32px;
+    }
+
+    .detail-short-box {
+      background: var(--surface);
       border-left: 4px solid #000;
-      padding: 8px 16px;
-      font-size: 17px;
-      line-height: 1.65;
-      margin: 22px 0;
+      border-radius: 0 var(--r-media) var(--r-media) 0;
+      padding: 22px 28px;
+      margin-bottom: 40px;
+    }
+
+    .detail-short-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .detail-short-text {
+      font-size: 21px;
+      line-height: 1.75;
       color: #000;
     }
 
-    .modal-review-heading {
+    .detail-review-heading {
       display: inline-block;
       background: #000;
       color: #fff;
       font-size: 13px;
       font-weight: 700;
-      padding: 4px 12px;
-      margin-bottom: 14px;
-      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      margin-bottom: 22px;
+      letter-spacing: 0.1em;
+      border-radius: var(--r-tag);
     }
 
-    .modal-review-text p {
-      font-size: 15px;
+    .detail-review-text p {
+      font-size: 16.5px;
       color: var(--ink-soft);
-      margin-bottom: 14px;
-      line-height: 1.9;
+      margin-bottom: 20px;
+      line-height: 2.05;
     }
 
-    .modal-review-text p:last-child {
+    .detail-review-text p:last-child {
       margin-bottom: 0;
+    }
+
+    .detail-footer-back {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 2px dotted #000;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    /* ==================== Image Lightbox ==================== */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 1350;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+      animation: fadeOverlay 200ms ease;
+    }
+
+    .lightbox-backdrop img {
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border: 2px solid #fff;
+      border-radius: var(--r-media);
+      box-shadow: var(--glitch);
+      cursor: default;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 52px;
+      height: 52px;
+      border: 1.5px solid #fff;
+      border-radius: var(--r-ctrl);
+      background: #000;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close svg {
+      width: 28px;
+      height: 28px;
+      stroke: #fff;
+      stroke-width: 2;
+      transition: transform 200ms ease;
+    }
+
+    .lightbox-close:hover svg {
+      transform: rotate(90deg);
     }
 
     .spoiler-block {
@@ -1860,6 +2141,16 @@
       .categorytab button .ct-en {
         font-size: 10px;
       }
+      .detail-topbar-inner {
+        padding: 12px 24px;
+      }
+      .detail-main {
+        padding: 32px 24px 72px;
+      }
+      .detail-layout {
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 36px;
+      }
     }
 
     @media screen and (max-width: 767px) {
@@ -1999,8 +2290,44 @@
         width: 46px;
         height: 46px;
       }
-      .spec-dl {
-        grid-template-columns: 96px 1fr;
+      .detail-topbar-inner {
+        padding: 12px 14px;
+      }
+      .detail-back-btn {
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+      .detail-main {
+        padding: 24px 14px 64px;
+      }
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .detail-aside {
+        position: static;
+      }
+      .detail-title {
+        font-size: 28px;
+      }
+      .detail-en {
+        font-size: 14px;
+        margin-bottom: 22px;
+      }
+      .detail-short-box {
+        padding: 16px 18px;
+        margin-bottom: 28px;
+      }
+      .detail-short-text {
+        font-size: 17px;
+      }
+      .detail-review-text p {
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .detail-footer-back {
+        margin-top: 36px;
+        padding-top: 20px;
       }
       .form-grid {
         grid-template-columns: 1fr;
@@ -2144,14 +2471,24 @@
     </button>
   </div>
 
-  <div class="modal-backdrop" id="reviewModal" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalClose" aria-label="关闭">
-        <svg viewBox="0 0 60 60"><path d="M16,16L44,44" /><path d="M44,16L16,44" /></svg>
-      </button>
-      <div class="modal-cover" id="modalCover"></div>
-      <div class="modal-content" id="modalContent"></div>
+  <div class="detail-page" id="detailView" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="detail-topbar">
+      <div class="detail-topbar-inner">
+        <button type="button" class="detail-back-btn" id="detailBackBtn">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+          <span>返回上个界面</span>
+        </button>
+        <div class="detail-topbar-actions" id="detailTopActions"></div>
+      </div>
     </div>
+    <main class="detail-main" id="detailMain"></main>
+  </div>
+
+  <div class="lightbox-backdrop" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭大图">
+      <svg viewBox="0 0 60 60"><path d="M16,16L44,44" /><path d="M44,16L16,44" /></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="" />
   </div>
 
   <div class="modal-backdrop" id="authModal" aria-hidden="true">
@@ -2340,6 +2677,8 @@
     let hasUnsavedOrder = false;
     let currentView = "tier";
     let selectedCategory = "";
+    let currentDetailId = null;
+    let detailPushedState = false;
     let toastTimer = null;
     const imagePreviewMap = {};
 
@@ -2978,10 +3317,25 @@
       }
     }
 
+    function syncBodyScrollLock() {
+      const anyModal = document.querySelector(".modal-backdrop.open");
+      const detailOpen = document.getElementById("detailView").classList.contains("open");
+      const lbOpen = document.getElementById("lightbox").classList.contains("open");
+      document.body.style.overflow = (anyModal || detailOpen || lbOpen) ? "hidden" : "";
+    }
+
     function renderAll() {
       renderAdminBar();
       renderProfile();
       renderLibrary();
+      if (currentDetailId) {
+        const stillExists = appData.games.some(g => g.id === currentDetailId);
+        if (stillExists) {
+          renderDetailContent(currentDetailId);
+        } else {
+          closeDetailView(true);
+        }
+      }
     }
 
     function setModalOpen(id, open) {
@@ -2989,56 +3343,111 @@
       if (!modal) return;
       modal.classList.toggle("open", open);
       modal.setAttribute("aria-hidden", open ? "false" : "true");
-      const anyOpen = document.querySelector(".modal-backdrop.open");
-      document.body.style.overflow = anyOpen ? "hidden" : "";
+      syncBodyScrollLock();
     }
 
-    function openReviewModal(id) {
-      const idx = appData.games.findIndex(g => g.id === id);
-      if (idx === -1) return;
-      const game = appData.games[idx];
-      const categories = (Array.isArray(game.genres) ? game.genres : []).filter(t => MAIN_CATEGORIES.includes(t));
+    function openLightbox(src, alt) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightboxImg");
+      img.src = src;
+      img.alt = alt || "";
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      syncBodyScrollLock();
+    }
 
-      document.getElementById("modalCover").innerHTML = renderCoverHtml(game);
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      syncBodyScrollLock();
+    }
+
+    function renderDetailContent(id) {
+      const game = appData.games.find(g => g.id === id);
+      if (!game) return;
+      const categories = (Array.isArray(game.genres) ? game.genres : []).filter(t => MAIN_CATEGORIES.includes(t));
+      const coverSrc = resolveImgSrc(game.cover);
       const paragraphs = Array.isArray(game.longReview)
         ? game.longReview
         : String(game.longReview || "").split(/\r?\n/).filter(Boolean);
 
-      const contentEl = document.getElementById("modalContent");
-      contentEl.innerHTML = `
-        <div class="modal-header-meta">
-          <span class="tier-badge tier-${escapeHtml(game.tier)}">TIER ${escapeHtml(game.tier)} · ${TIER_META[game.tier]?.desc || ""}</span>
-          ${isAdmin ? `<button type="button" class="admin-pill-btn primary" id="modalEditGameBtn" style="margin-left:auto;">编辑此游戏</button>` : ""}
-        </div>
-        <h3 class="modal-title mincho">${escapeHtml(game.title)}</h3>
-        ${game.enTitle ? `<div class="modal-en en">${escapeHtml(game.enTitle)}</div>` : `<div style="height:14px;"></div>`}
+      const topActions = document.getElementById("detailTopActions");
+      topActions.innerHTML = isAdmin
+        ? `<button type="button" class="admin-pill-btn primary" id="detailEditGameBtn">编辑此游戏</button>`
+        : "";
 
-        <dl class="spec-dl">
-          <dt>个人评分</dt>
-          <dd><strong class="en" style="font-size:18px;">${Number(game.score || 0).toFixed(1)} / 10</strong> ${renderStarIcons(game.score)}</dd>
-          <dt>游戏种类</dt>
-          <dd>${categories.length ? escapeHtml(categories.join(" / ")) : "-"}</dd>
-          <dt>游玩年份</dt>
-          <dd class="en">${escapeHtml(game.year || "-")}</dd>
-          <dt>游玩时长</dt>
-          <dd class="en">${escapeHtml(game.playtime || "-")}</dd>
-        </dl>
+      const mainEl = document.getElementById("detailMain");
+      mainEl.innerHTML = `
+        <div class="detail-layout">
+          <aside class="detail-aside">
+            <div class="detail-cover-wrap ${coverSrc ? "is-zoomable" : ""}" id="detailCoverBox">
+              ${renderCoverHtml(game)}
+              ${coverSrc ? `
+                <span class="detail-zoom-hint">
+                  <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" /></svg>
+                  查看大图
+                </span>
+              ` : ""}
+            </div>
 
-        <div class="modal-short-box mincho">${escapeHtml(game.shortReview)}</div>
+            <div class="detail-score-card">
+              <div class="detail-score-head">
+                <span class="tier-badge tier-${escapeHtml(game.tier)}">TIER ${escapeHtml(game.tier)} · ${TIER_META[game.tier]?.desc || ""}</span>
+                <div class="detail-score-num">
+                  <span class="detail-score-big en">${Number(game.score || 0).toFixed(1)}</span>
+                  <span class="detail-score-den en">/ 10</span>
+                </div>
+              </div>
+              <div class="detail-score-stars">
+                <span>个人评分</span>
+                ${renderStarIcons(game.score)}
+              </div>
+              <dl class="detail-spec-dl">
+                <dt>游戏种类</dt>
+                <dd>${categories.length ? escapeHtml(categories.join(" / ")) : "-"}</dd>
+                <dt>游玩年份</dt>
+                <dd class="en">${escapeHtml(game.year || "-")}</dd>
+                <dt>游玩时长</dt>
+                <dd class="en">${escapeHtml(game.playtime || "-")}</dd>
+              </dl>
+            </div>
+          </aside>
 
-        <div class="modal-review-heading">详细游玩感想</div>
-        <div class="modal-review-text">
-          ${paragraphs.length ? paragraphs.map(renderReviewParagraph).join("") : `<p>暂未填写详细感想。</p>`}
+          <article class="detail-article">
+            <div class="detail-tier-row">
+              <span class="tier-badge tier-${escapeHtml(game.tier)}">TIER ${escapeHtml(game.tier)} · ${TIER_META[game.tier]?.desc || ""}</span>
+            </div>
+            <h1 class="detail-title mincho">${escapeHtml(game.title)}</h1>
+            ${game.enTitle ? `<div class="detail-en en">${escapeHtml(game.enTitle)}</div>` : `<div style="height:18px;"></div>`}
+
+            <div class="detail-short-box">
+              <div class="detail-short-label">短评</div>
+              <p class="detail-short-text mincho">${escapeHtml(game.shortReview)}</p>
+            </div>
+
+            <div class="detail-review-heading">详细游玩感想</div>
+            <div class="detail-review-text">
+              ${paragraphs.length ? paragraphs.map(renderReviewParagraph).join("") : `<p>暂未填写详细感想。</p>`}
+            </div>
+
+            <div class="detail-footer-back">
+              <button type="button" class="detail-back-btn" id="detailFooterBackBtn">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                <span>返回上个界面</span>
+              </button>
+            </div>
+          </article>
         </div>
       `;
 
-      contentEl.querySelectorAll(".spoiler-block-trigger").forEach(btn => {
+      mainEl.querySelectorAll(".spoiler-block-trigger").forEach(btn => {
         btn.addEventListener("click", () => {
           btn.closest(".spoiler-block").classList.add("revealed");
         });
       });
 
-      contentEl.querySelectorAll(".spoiler-inline").forEach(span => {
+      mainEl.querySelectorAll(".spoiler-inline").forEach(span => {
         const reveal = () => span.classList.add("revealed");
         span.addEventListener("click", reveal);
         span.addEventListener("keydown", e => {
@@ -3049,17 +3458,62 @@
         });
       });
 
-      if (isAdmin) {
-        const editBtn = document.getElementById("modalEditGameBtn");
-        if (editBtn) {
-          editBtn.addEventListener("click", () => {
-            setModalOpen("reviewModal", false);
-            openGameModal(game.id);
-          });
-        }
+      if (coverSrc) {
+        const coverBox = document.getElementById("detailCoverBox");
+        coverBox.addEventListener("click", () => {
+          const imgEl = coverBox.querySelector("img");
+          openLightbox(imgEl ? imgEl.src : coverSrc, game.title);
+        });
       }
 
-      setModalOpen("reviewModal", true);
+      document.getElementById("detailFooterBackBtn").addEventListener("click", () => requestCloseDetail());
+
+      if (isAdmin) {
+        const editBtn = document.getElementById("detailEditGameBtn");
+        if (editBtn) {
+          editBtn.addEventListener("click", () => openGameModal(game.id));
+        }
+      }
+    }
+
+    function openReviewModal(id) {
+      const game = appData.games.find(g => g.id === id);
+      if (!game) return;
+      currentDetailId = id;
+      renderDetailContent(id);
+
+      const detailEl = document.getElementById("detailView");
+      detailEl.scrollTop = 0;
+      detailEl.classList.add("open");
+      detailEl.setAttribute("aria-hidden", "false");
+      syncBodyScrollLock();
+
+      if (!detailPushedState) {
+        history.pushState({ detailView: true, id }, "");
+        detailPushedState = true;
+      }
+    }
+
+    function closeDetailView(fromPopState = false) {
+      closeLightbox();
+      const detailEl = document.getElementById("detailView");
+      detailEl.classList.remove("open");
+      detailEl.setAttribute("aria-hidden", "true");
+      currentDetailId = null;
+      if (fromPopState) {
+        detailPushedState = false;
+      }
+      syncBodyScrollLock();
+    }
+
+    function requestCloseDetail() {
+      if (!document.getElementById("detailView").classList.contains("open")) return;
+      if (detailPushedState) {
+        detailPushedState = false;
+        history.back();
+      } else {
+        closeDetailView(true);
+      }
     }
 
     function openAuthModal() {
@@ -3159,13 +3613,24 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      document.getElementById("modalClose").addEventListener("click", () => setModalOpen("reviewModal", false));
+      document.getElementById("detailBackBtn").addEventListener("click", () => requestCloseDetail());
+      document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox").addEventListener("click", e => {
+        if (e.target.id === "lightbox") closeLightbox();
+      });
+
+      window.addEventListener("popstate", () => {
+        if (document.getElementById("detailView").classList.contains("open")) {
+          closeDetailView(true);
+        }
+      });
+
       document.getElementById("authClose").addEventListener("click", () => setModalOpen("authModal", false));
       document.getElementById("authCancel").addEventListener("click", () => setModalOpen("authModal", false));
       document.getElementById("gameClose").addEventListener("click", () => setModalOpen("gameModal", false));
       document.getElementById("gameCancel").addEventListener("click", () => setModalOpen("gameModal", false));
 
-      ["reviewModal", "authModal", "gameModal"].forEach(id => {
+      ["authModal", "gameModal"].forEach(id => {
         document.getElementById(id).addEventListener("click", e => {
           if (e.target.id === id) setModalOpen(id, false);
         });
@@ -3173,7 +3638,21 @@
 
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          ["gameModal", "authModal", "reviewModal"].forEach(id => setModalOpen(id, false));
+          if (document.getElementById("lightbox").classList.contains("open")) {
+            closeLightbox();
+            return;
+          }
+          if (document.getElementById("gameModal").classList.contains("open")) {
+            setModalOpen("gameModal", false);
+            return;
+          }
+          if (document.getElementById("authModal").classList.contains("open")) {
+            setModalOpen("authModal", false);
+            return;
+          }
+          if (document.getElementById("detailView").classList.contains("open")) {
+            requestCloseDetail();
+          }
         }
       });
 
