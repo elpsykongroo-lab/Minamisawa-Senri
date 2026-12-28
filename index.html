@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minamisawa Senri的游戏生涯 · GAME ARCHIVE</title>
-  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=94Pi6V59vg55yW9wy8W7rLmqDMSId4bGGtE1m4qD_YaKNcdw-n9N3NbI-LviUXtc9kTYnwJXYWogaPzasdy9mgPCNSFM0YCwYnV-oJzOJCLldvPR7_uLYJhG-FLt-YG1QhpUlmSmoHkT2vcY3KfcxeDuXWx-WhDortpcbZCOQ2ebysDTvcCSUlfOYPFvrTNxxPeAk8O6lZtWikd-xMRsKmq0mhOV4-fcXvaa_bndfvyf-RnUArjmqI07nQaBrKd34KJrCkToXH5ucNF5JfQYoweuodRq7B8EP5D5xVV9bEealHl3zQyookj_WVpsLP88" charset="UTF-8"></script><script>
+  <title>我的游戏生涯 · GAME ARCHIVE</title>
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=26vBucPhilpPdwVQ6-3RN3M5x0-lHk4E9tjeu7Jy_l-vXv3Iy95_-oqK6bJLoCRiPz7ss1RgS7UGLYzQZWKZWUnxGDPyM9ea5iQ4H9QoPzc5x4MlWksHkbSvtfPQ3A5wKw1TrqPetQB_rOuFkGLKwppqUdNjnx08kXDqUrxBN01gX0oahmWD1Cl591q43UzHmIT8IHN-9leNF2zslOorM_DwwwwRK8e89XP8tGwyoHT1S2-QHXMv0SV-Wrg7QGotbdoWnLezYy4jdbUuMut_KG5whE7TMFNigbTMQMDPKIn7n-7vjYjF1qLyP0M9aXu3" charset="UTF-8"></script><script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
@@ -711,12 +711,6 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-    }
-
-    .stat-code {
-      font-size: 13px;
-      color: var(--ink-muted);
-      letter-spacing: 0.18em;
     }
 
     .stat-label {
@@ -2856,11 +2850,9 @@
     }
 
     function renderProfile() {
-      const p = appData.profile;
       const games = appData.games;
       const total = games.length;
-      const baseName = p.nickname || "Minamisawa Senri";
-      const displayTitle = baseName.endsWith("的游戏生涯") ? baseName : `${baseName}的游戏生涯`;
+      const displayTitle = "我的游戏生涯";
 
       document.title = `${displayTitle} · GAME ARCHIVE`;
 
@@ -2875,7 +2867,6 @@
         <div class="stats-grid">
           <div class="stat-cell">
             <div class="stat-meta">
-              <span class="stat-code en">STAT 001</span>
               <span class="stat-label mincho">累计收录作品</span>
             </div>
             <div class="stat-num-group">
