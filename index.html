@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我的游戏生涯 · GAME ARCHIVE</title>
-  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=26vBucPhilpPdwVQ6-3RN3M5x0-lHk4E9tjeu7Jy_l-vXv3Iy95_-oqK6bJLoCRiPz7ss1RgS7UGLYzQZWKZWUnxGDPyM9ea5iQ4H9QoPzc5x4MlWksHkbSvtfPQ3A5wKw1TrqPetQB_rOuFkGLKwppqUdNjnx08kXDqUrxBN01gX0oahmWD1Cl591q43UzHmIT8IHN-9leNF2zslOorM_DwwwwRK8e89XP8tGwyoHT1S2-QHXMv0SV-Wrg7QGotbdoWnLezYy4jdbUuMut_KG5whE7TMFNigbTMQMDPKIn7n-7vjYjF1qLyP0M9aXu3" charset="UTF-8"></script><script>
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=tyjK5ArUZjEYRQD-Vq-ZuVSOG2JZAF0EZZnPa-dbs2MBVSvWfaDjZex2Le55SzdG1TbfEzsJKWSc7mv5QBzpTe3nGqkVc1-Dqk_YIKCgVqIo79vSc2rCcnUkkNdON4IRfPtBlaem1gRs_O6QaFNUhuvrFHlPoH-6QBu2EGYj9BReeHl35-zbfXRPg361KPRga67-OW310sjhdcXDzhnVPxkJwhtckSdQEktMsjJCBX8XCk5xvrAo9XUwaiMpbK9vtwPZOcX3R0SXlSb2PAhIyz4gnKYRVnpJ8bgbmMKWoITjmLiJ-tN2cPivsu50T2Vz" charset="UTF-8"></script><script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
@@ -884,33 +884,18 @@
       pointer-events: none;
     }
 
-    .cover-fallback-no {
-      font-family: "Jost", sans-serif;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      opacity: 0.7;
-      margin-bottom: 4px;
-    }
-
     .cover-fallback-title {
       font-family: "Noto Serif SC", serif;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
       line-height: 1.3;
     }
 
     .cover-fallback-sub {
       font-family: "Jost", sans-serif;
-      font-size: 12px;
+      font-size: 13px;
       opacity: 0.72;
-      margin-top: 4px;
-    }
-
-    .entry-no {
-      font-size: 14px;
-      font-weight: 700;
-      color: #000;
-      white-space: nowrap;
+      margin-top: 6px;
     }
 
     .stars-row {
@@ -1156,38 +1141,6 @@
       border: 1.5px solid #999;
     }
 
-    .status-badge {
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1;
-      padding: 4px 8px;
-      border-radius: var(--r-tag);
-      white-space: nowrap;
-    }
-
-    .status-已通关 {
-      background: #000;
-      color: #fff;
-    }
-
-    .status-全成就 {
-      background: #000;
-      color: #fff;
-      box-shadow: var(--glitch);
-    }
-
-    .status-游玩中 {
-      background: #fff;
-      color: #000;
-      border: 1.5px solid #000;
-    }
-
-    .status-坑了 {
-      background: var(--surface);
-      color: #666;
-      border: 1px solid #999;
-    }
-
     .tier-list {
       display: flex;
       flex-direction: column;
@@ -1295,7 +1248,7 @@
 
     .card-cover {
       position: relative;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 1 / 1;
       border-bottom: 1.5px solid #000;
       overflow: hidden;
     }
@@ -1323,25 +1276,22 @@
     }
 
     .card-body {
-      padding: 16px;
+      padding: 14px 16px 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 10px;
+      gap: 6px;
     }
 
-    .card-no-row {
+    .card-title-group {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--ink-muted);
+      flex-direction: column;
+      gap: 2px;
     }
 
     .card-title {
-      font-size: 18px;
-      line-height: 1.35;
+      font-size: 19px;
+      line-height: 1.3;
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -1350,12 +1300,20 @@
       text-decoration: none;
     }
 
+    .card-en {
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
     .card-meta {
       font-size: 12px;
       color: var(--ink-muted);
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin-top: 2px;
     }
 
     .card-short {
@@ -1366,22 +1324,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       flex: 1;
-    }
-
-    .card-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .tag-chip {
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      background: #000;
-      padding: 3px 7px;
-      border-radius: var(--r-tag);
-      line-height: 1.1;
+      margin-top: 2px;
     }
 
     .card-admin-actions {
@@ -1488,8 +1431,8 @@
     }
 
     .modal-cover {
-      aspect-ratio: 21 / 9;
-      max-height: 280px;
+      aspect-ratio: 16 / 9;
+      max-height: 300px;
       flex-shrink: 0;
       border-bottom: 1.5px solid #000;
       background: var(--media);
@@ -1770,7 +1713,8 @@
 
     .img-preview-box {
       margin-top: 8px;
-      height: 130px;
+      width: 168px;
+      height: 168px;
       border-radius: var(--r-media);
       overflow: hidden;
       border: 1.5px solid #000;
@@ -2281,24 +2225,15 @@
               <input type="number" id="gmScore" min="0" max="10" step="0.1" value="8.5" required />
             </div>
             <div class="form-field">
-              <label for="gmStatus">游玩状态 *</label>
-              <select id="gmStatus">
-                <option value="已通关">已通关</option>
-                <option value="全成就">全成就</option>
-                <option value="游玩中">游玩中</option>
-                <option value="坑了">坑了</option>
-              </select>
-            </div>
-            <div class="form-field">
               <label for="gmYear">游玩年份</label>
               <input type="text" id="gmYear" placeholder="例如：2026" />
             </div>
-            <div class="form-field full">
+            <div class="form-field">
               <label for="gmPlaytime">游玩时长</label>
               <input type="text" id="gmPlaytime" placeholder="例如：65h" />
             </div>
             <div class="form-field full">
-              <label>游戏种类（可多选，对应上方分类标签）</label>
+              <label>游戏种类（用于上方分类筛选，可多选）</label>
               <div class="checkbox-group">
                 <label class="checkbox-item"><input type="checkbox" name="gmCategory" value="视觉小说" /> 视觉小说</label>
                 <label class="checkbox-item"><input type="checkbox" name="gmCategory" value="开放世界" /> 开放世界</label>
@@ -2307,11 +2242,7 @@
               </div>
             </div>
             <div class="form-field full">
-              <label for="gmExtraTags">补充标签（选填，用逗号分隔）</label>
-              <input type="text" id="gmExtraTags" placeholder="例如：RPG, 剧情向, 悬疑" />
-            </div>
-            <div class="form-field full">
-              <label for="gmCover">封面图（支持本地选图自动上传）</label>
+              <label for="gmCover">封面图（1:1 方形展示，支持本地选图自动上传）</label>
               <div class="upload-row">
                 <input type="text" id="gmCover" placeholder="images/cover.jpg 或外部图片链接（留空显示暗底档案封面）" />
                 <label class="upload-label">
@@ -2467,10 +2398,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    function formatNo(idx) {
-      return "No." + String(idx + 1).padStart(3, "0");
-    }
-
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let bin = "";
@@ -2597,7 +2524,7 @@
       });
     }
 
-    function renderCoverHtml(game, idx) {
+    function renderCoverHtml(game) {
       const src = resolveImgSrc(game.cover);
       const imgTag = src
         ? `<img src="${escapeHtml(src)}" data-orig="${escapeHtml(game.cover)}" alt="${escapeHtml(game.title)}" loading="lazy" onerror="handleImgFallback(this)" />`
@@ -2605,9 +2532,8 @@
       return `
         <div class="cover-box">
           <div class="cover-fallback" data-en="${escapeHtml(game.enTitle || "ARCHIVE")}">
-            <div class="cover-fallback-no">${typeof idx === "number" ? formatNo(idx) : "ARCHIVE"}</div>
             <div class="cover-fallback-title">${escapeHtml(game.title)}</div>
-            <div class="cover-fallback-sub">${escapeHtml(game.enTitle || "")}</div>
+            ${game.enTitle ? `<div class="cover-fallback-sub">${escapeHtml(game.enTitle)}</div>` : ""}
           </div>
           ${imgTag}
         </div>
@@ -2898,7 +2824,7 @@
     }
 
     function renderGameCard(entry) {
-      const { game, idx } = entry;
+      const { game } = entry;
       const metaParts = [game.year, game.playtime].filter(Boolean);
       const adminHtml = isAdmin
         ? `
@@ -2914,23 +2840,19 @@
       return `
         <article class="game-card" data-id="${escapeHtml(game.id)}">
           <div class="card-cover">
-            ${renderCoverHtml(game, idx)}
+            ${renderCoverHtml(game)}
             <div class="card-overlay-top">
               <span class="tier-badge tier-${escapeHtml(game.tier)}">${escapeHtml(game.tier)}</span>
               <span class="card-score-chip">${Number(game.score || 0).toFixed(1)}</span>
             </div>
           </div>
           <div class="card-body">
-            <div class="card-no-row">
-              <span class="en">${formatNo(idx)}</span>
-              <span class="status-badge status-${escapeHtml(game.status)}">${escapeHtml(game.status)}</span>
+            <div class="card-title-group">
+              <h3 class="card-title mincho">${escapeHtml(game.title)}</h3>
+              ${game.enTitle ? `<div class="card-en en">${escapeHtml(game.enTitle)}</div>` : ""}
             </div>
-            <h3 class="card-title mincho">${escapeHtml(game.title)}</h3>
             ${metaParts.length ? `<div class="card-meta en">${metaParts.map(m => `<span>${escapeHtml(m)}</span>`).join("<span>/</span>")}</div>` : ""}
             <p class="card-short">${escapeHtml(game.shortReview)}</p>
-            <div class="card-tags">
-              ${(game.genres || []).map(t => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("")}
-            </div>
             ${adminHtml}
           </div>
         </article>
@@ -3075,8 +2997,9 @@
       const idx = appData.games.findIndex(g => g.id === id);
       if (idx === -1) return;
       const game = appData.games[idx];
+      const categories = (Array.isArray(game.genres) ? game.genres : []).filter(t => MAIN_CATEGORIES.includes(t));
 
-      document.getElementById("modalCover").innerHTML = renderCoverHtml(game, idx);
+      document.getElementById("modalCover").innerHTML = renderCoverHtml(game);
       const paragraphs = Array.isArray(game.longReview)
         ? game.longReview
         : String(game.longReview || "").split(/\r?\n/).filter(Boolean);
@@ -3084,19 +3007,17 @@
       const contentEl = document.getElementById("modalContent");
       contentEl.innerHTML = `
         <div class="modal-header-meta">
-          <span class="entry-no en">${formatNo(idx)}</span>
           <span class="tier-badge tier-${escapeHtml(game.tier)}">TIER ${escapeHtml(game.tier)} · ${TIER_META[game.tier]?.desc || ""}</span>
-          <span class="status-badge status-${escapeHtml(game.status)}">${escapeHtml(game.status)}</span>
           ${isAdmin ? `<button type="button" class="admin-pill-btn primary" id="modalEditGameBtn" style="margin-left:auto;">编辑此游戏</button>` : ""}
         </div>
         <h3 class="modal-title mincho">${escapeHtml(game.title)}</h3>
-        <div class="modal-en en">${escapeHtml(game.enTitle || "ARCHIVE RECORD")}</div>
+        ${game.enTitle ? `<div class="modal-en en">${escapeHtml(game.enTitle)}</div>` : `<div style="height:14px;"></div>`}
 
         <dl class="spec-dl">
           <dt>个人评分</dt>
           <dd><strong class="en" style="font-size:18px;">${Number(game.score || 0).toFixed(1)} / 10</strong> ${renderStarIcons(game.score)}</dd>
           <dt>游戏种类</dt>
-          <dd>${(game.genres || []).length ? game.genres.map(t => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("") : "-"}</dd>
+          <dd>${categories.length ? escapeHtml(categories.join(" / ")) : "-"}</dd>
           <dt>游玩年份</dt>
           <dd class="en">${escapeHtml(game.year || "-")}</dd>
           <dt>游玩时长</dt>
@@ -3170,7 +3091,6 @@
       document.getElementById("gmEnTitle").value = game ? (game.enTitle || "") : "";
       document.getElementById("gmTier").value = game ? game.tier : "A";
       document.getElementById("gmScore").value = game ? game.score : 8.5;
-      document.getElementById("gmStatus").value = game ? game.status : "已通关";
       document.getElementById("gmYear").value = game ? (game.year || "") : String(new Date().getFullYear());
       document.getElementById("gmPlaytime").value = game ? (game.playtime || "") : "";
       document.getElementById("gmCover").value = game ? (game.cover || "") : "";
@@ -3183,18 +3103,9 @@
       document.querySelectorAll('input[name="gmCategory"]').forEach(cb => {
         cb.checked = genres.includes(cb.value);
       });
-      const extraTags = genres.filter(t => !MAIN_CATEGORIES.includes(t));
-      document.getElementById("gmExtraTags").value = extraTags.join(", ");
 
       updatePreviewBox("gmCoverPreview", game ? game.cover : "", "暂无封面预览");
       setModalOpen("gameModal", true);
-    }
-
-    function splitTags(str) {
-      return String(str || "")
-        .split(/[,，、]+/)
-        .map(s => s.trim())
-        .filter(Boolean);
     }
 
     function bindEvents() {
@@ -3347,8 +3258,6 @@
         const existingIdx = appData.games.findIndex(g => g.id === id);
         const existingGame = existingIdx >= 0 ? appData.games[existingIdx] : null;
         const checkedCategories = [...document.querySelectorAll('input[name="gmCategory"]:checked')].map(cb => cb.value);
-        const extraTags = splitTags(document.getElementById("gmExtraTags").value);
-        const mergedGenres = [...new Set([...checkedCategories, ...extraTags])];
         const longLines = document.getElementById("gmLong").value
           .split(/\r?\n/)
           .map(s => s.trim())
@@ -3361,10 +3270,10 @@
           tier: document.getElementById("gmTier").value,
           score: Number(document.getElementById("gmScore").value || 0),
           platforms: existingGame && Array.isArray(existingGame.platforms) ? existingGame.platforms : [],
-          status: document.getElementById("gmStatus").value,
+          status: existingGame ? (existingGame.status || "") : "",
           year: document.getElementById("gmYear").value.trim(),
           playtime: document.getElementById("gmPlaytime").value.trim(),
-          genres: mergedGenres,
+          genres: checkedCategories,
           cover: document.getElementById("gmCover").value.trim(),
           accent: existingGame ? (existingGame.accent || "") : "",
           shortReview: document.getElementById("gmShort").value.trim(),
