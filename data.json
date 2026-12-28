@@ -1,11 +1,4 @@
 {
-  "hero": {
-    "kicker": "CHAOS;CHILD / OBSERVER ARCHIVE",
-    "title": "南沢泉理",
-    "enTitle": "MINAMISAWA SENRI",
-    "caption": "她的名字是南沢泉理，出场自chaos；child,混沌之子，是世界上最好的姐姐",
-    "image": "images/hero-1795932055147.png"
-  },
   "profile": {
     "nickname": "Minamisawa Senri",
     "steamText": "Steam 玩家主页",
@@ -20,6 +13,29 @@
     ]
   },
   "games": [
+    {
+      "id": "game-1798459875826",
+      "title": "命运石之门",
+      "enTitle": "Steins;Gate",
+      "tier": "S",
+      "score": 10,
+      "platforms": [],
+      "status": "已通关",
+      "year": "2025",
+      "playtime": "47.9h",
+      "genres": [
+        "视觉小说",
+        "时空旅行",
+        "科幻",
+        "多结局"
+      ],
+      "cover": "images/cover-1798459307816.jpg",
+      "accent": "",
+      "shortReview": "galgame入坑作，音乐剧情皆是顶级",
+      "longReview": [
+        "久仰命运石之门大名，在体验后发现不愧为神作，时长合适，角色富有新意，主角胸针从开始的中二人设到之后的改变的人设，加上序章的各种铺垫，5个结局依次打完，会越来越好奇之后的结局，最后到真结局的ed的倒带演出十分震撼，直到现在都令人回味无穷，无论是分支结局的ed“命运之蝶”，和真结局的ed，都水平极高，直到现在都记得第一次打完铃羽线后响起ed，起了一身的鸡皮疙瘩，最后的真结局也是，配合上最后胸针和助手的cg，都让我从心底里的发出神作的感叹！"
+      ]
+    },
     {
       "id": "witcher3",
       "title": "巫师 3：狂猎",
