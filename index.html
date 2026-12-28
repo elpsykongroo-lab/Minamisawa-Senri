@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Minamisawa Senri的游戏生涯 · GAME ARCHIVE</title>
-  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=BkCldMlwaIBNVFkXiuO0BgESmOBdMzQ6E6FBLYri5lc38xTiFencHHu0KjW4yNlcH2c-BPN-h47XYCePSA_oSidJ0G0ouHcOcSP96Zvt4VX3WQ-6wpqstkzpTsiI-VzBZKBq7gefYdXyzIpa-zIU0hONcROaXYO1QVe_PKpsxmflAR1pTOX5qkpM-j93Y7MscUQR2Eck0wUkXgpxGr5AA3qd4selXy3fxhSPR-R2uCk93AodhR4zVJDkvaGdr8qVcndacCalSM_nn2xLPPXwLb4F4fF5dY3mrryxTL7wikYR8-ofvcQaQpZO3VueEsve" charset="UTF-8"></script><script>
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=94Pi6V59vg55yW9wy8W7rLmqDMSId4bGGtE1m4qD_YaKNcdw-n9N3NbI-LviUXtc9kTYnwJXYWogaPzasdy9mgPCNSFM0YCwYnV-oJzOJCLldvPR7_uLYJhG-FLt-YG1QhpUlmSmoHkT2vcY3KfcxeDuXWx-WhDortpcbZCOQ2ebysDTvcCSUlfOYPFvrTNxxPeAk8O6lZtWikd-xMRsKmq0mhOV4-fcXvaa_bndfvyf-RnUArjmqI07nQaBrKd34KJrCkToXH5ucNF5JfQYoweuodRq7B8EP5D5xVV9bEealHl3zQyookj_WVpsLP88" charset="UTF-8"></script><script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
@@ -91,7 +91,7 @@
     .container {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 24px 48px 96px;
+      padding: 0 48px 96px;
     }
 
     .admin-bar {
@@ -244,12 +244,257 @@
       font-size: 13px;
     }
 
-    .hero {
-      min-height: calc(100vh - 48px);
+    /* ==================== Welcome Screen (Effect A) ==================== */
+    .welcome {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 72px 16px 88px;
+      text-align: center;
+    }
+
+    .welcome__stage {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome__ciaos-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 4px 8px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .welcome__ciaos-text {
+      display: inline-block;
+      font-family: "Jost", sans-serif;
+      font-weight: 800;
+      font-size: clamp(56px, 11vw, 132px);
+      line-height: 1.02;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      color: #000;
+      position: relative;
+      opacity: 0;
+      transform: translateY(-16px);
+      transition: opacity 650ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1), text-shadow 220ms ease;
+      user-select: none;
+    }
+
+    .welcome.is-ready .welcome__ciaos-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .welcome__ciaos-btn:hover .welcome__ciaos-text {
+      text-shadow: 2px 2px 0 rgba(255, 5, 154, 0.78), -2px -2px 0 rgba(1, 255, 254, 0.78);
+    }
+
+    .welcome__ciaos-btn.is-glitch .welcome__ciaos-text {
+      animation: ciaosGlitch 360ms steps(2, end);
+    }
+
+    @keyframes ciaosGlitch {
+      0% {
+        transform: translate(0, 0);
+        text-shadow: 3px 0 0 rgba(255, 5, 154, 0.9), -3px 0 0 rgba(1, 255, 254, 0.9);
+      }
+      25% {
+        transform: translate(-3px, 1px);
+        text-shadow: -3px -2px 0 rgba(255, 5, 154, 0.9), 3px 2px 0 rgba(1, 255, 254, 0.9);
+      }
+      50% {
+        transform: translate(3px, -1px);
+        text-shadow: 4px 1px 0 rgba(255, 5, 154, 0.85), -4px -1px 0 rgba(1, 255, 254, 0.85);
+      }
+      75% {
+        transform: translate(-2px, 0);
+        text-shadow: 2px 2px 0 rgba(255, 5, 154, 0.7), -2px -2px 0 rgba(1, 255, 254, 0.7);
+      }
+      100% {
+        transform: translate(0, 0);
+        text-shadow: none;
+      }
+    }
+
+    .welcome__note {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px 0 34px;
+    }
+
+    .welcome__arrow-up {
+      width: 24px;
+      height: 36px;
+      display: block;
+      margin-bottom: 10px;
+      overflow: visible;
+    }
+
+    .welcome__arrow-up path {
+      fill: none;
+      stroke: #000;
+      stroke-width: 1.5;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1) 420ms;
+    }
+
+    .welcome.is-ready .welcome__arrow-up path {
+      stroke-dashoffset: 0;
+    }
+
+    .welcome__note-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.12em;
+      text-indent: 0.12em;
+      padding: 6px 16px;
+      border: 1.5px solid #000;
+      border-radius: var(--r-tag);
+      background: #fff;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 480ms ease 680ms, transform 480ms ease 680ms;
+    }
+
+    .welcome.is-ready .welcome__note-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .welcome__sub-wrap {
+      display: inline-flex;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .welcome__sub-bar {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: var(--r-tag);
+      box-shadow: var(--glitch);
+      font-size: clamp(20px, 3.2vw, 34px);
+      line-height: 1.4;
+      letter-spacing: 0.16em;
+      text-indent: 0.16em;
+      position: relative;
+      overflow: hidden;
+      transform-origin: center center;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 860ms, opacity 240ms ease 860ms;
+    }
+
+    .welcome.is-ready .welcome__sub-bar {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .welcome__scroll-btn {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: #000;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      padding: 16px 0 52px;
-      margin-bottom: 56px;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 500ms ease 1300ms;
+    }
+
+    .welcome.is-ready .welcome__scroll-btn {
+      opacity: 1;
+    }
+
+    .welcome__scroll-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      animation: scrollFloat 2.2s ease-in-out infinite;
+    }
+
+    .welcome__scroll-btn:hover {
+      opacity: 0.6;
+    }
+
+    @keyframes scrollFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ==================== Section: Introduction ==================== */
+    .intro-section {
+      margin-bottom: 84px;
+      padding: 56px 0 24px;
+      border-top: 2px solid #000;
+    }
+
+    .intro-body {
+      margin-top: 24px;
+      padding: 26px 32px;
+      background: var(--surface);
+      border-left: 4px solid #000;
+      border-radius: 0 var(--r-media) var(--r-media) 0;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .intro-body.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-body p {
+      font-size: 17px;
+      line-height: 2;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ==================== Section: Favorite Character ==================== */
+    .character-section {
+      margin-bottom: 84px;
+      padding-top: 56px;
+      border-top: 2px solid #000;
+    }
+
+    .character-section .section-top-bar {
+      margin-bottom: 16px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      padding: 16px 0 36px;
       position: relative;
     }
 
@@ -288,8 +533,8 @@
       will-change: transform, opacity;
     }
 
-    body[data-loaded="1"] .hero__image,
-    body[data-loaded="1"] .hero__text {
+    .hero.is-visible .hero__image,
+    .hero.is-visible .hero__text {
       opacity: 1;
       transform: translateY(0);
     }
@@ -298,7 +543,7 @@
       display: block;
       width: auto;
       max-width: 100%;
-      max-height: 82vh;
+      max-height: 80vh;
       height: auto;
       object-fit: contain;
       border: none;
@@ -420,35 +665,7 @@
       padding-left: 14px;
     }
 
-    .intro-section {
-      margin-bottom: 72px;
-      padding: 40px 0;
-      border-top: 2px solid #000;
-    }
-
-    .intro-body {
-      margin-top: 24px;
-      padding: 26px 32px;
-      background: var(--surface);
-      border-left: 4px solid #000;
-      border-radius: 0 var(--r-media) var(--r-media) 0;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 600ms ease, transform 600ms ease;
-    }
-
-    .intro-body.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .intro-body p {
-      font-size: 17px;
-      line-height: 2;
-      color: var(--ink);
-      font-weight: 500;
-    }
-
+    /* ==================== Section: Profile ==================== */
     .profile-section {
       border-top: 2px solid #000;
       border-bottom: 2px solid #000;
@@ -528,6 +745,7 @@
       letter-spacing: 0.14em;
     }
 
+    /* ==================== Section Headers ==================== */
     .section-block {
       margin-bottom: 84px;
     }
@@ -601,6 +819,7 @@
       min-height: 1.6em;
     }
 
+    /* ==================== Archive & Cards ==================== */
     .cover-box {
       position: relative;
       width: 100%;
@@ -1207,6 +1426,7 @@
       font-weight: 700;
     }
 
+    /* ==================== Modals ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1685,7 +1905,7 @@
 
     @media screen and (max-width: 1024px) {
       .container {
-        padding: 24px 24px 72px;
+        padding: 0 24px 72px;
       }
       .hero__inner {
         gap: 32px;
@@ -1709,16 +1929,50 @@
         font-size: 14px;
       }
       .container {
-        padding: 16px 14px 64px;
+        padding: 0 14px 64px;
       }
       .lock-fab {
         width: 48px;
         height: 48px;
       }
+      .welcome {
+        padding: 64px 8px 72px;
+      }
+      .welcome__note {
+        margin: 12px 0 26px;
+      }
+      .welcome__arrow-up {
+        height: 28px;
+        margin-bottom: 8px;
+      }
+      .welcome__note-text {
+        font-size: 12px;
+        padding: 5px 12px;
+        letter-spacing: 0.08em;
+        text-indent: 0.08em;
+      }
+      .welcome__sub-bar {
+        padding: 11px 18px;
+        letter-spacing: 0.1em;
+        text-indent: 0.1em;
+      }
+      .intro-section {
+        margin-bottom: 48px;
+        padding: 36px 0 16px;
+      }
+      .intro-body {
+        padding: 18px 16px;
+      }
+      .intro-body p {
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .character-section {
+        margin-bottom: 48px;
+        padding-top: 36px;
+      }
       .hero {
-        min-height: auto;
-        padding: 36px 0 36px;
-        margin-bottom: 32px;
+        padding: 12px 0 20px;
       }
       .hero__inner {
         flex-direction: column;
@@ -1752,17 +2006,6 @@
       }
       .hero__caption {
         font-size: 14.5px;
-      }
-      .intro-section {
-        margin-bottom: 44px;
-        padding: 28px 0;
-      }
-      .intro-body {
-        padding: 18px 16px;
-      }
-      .intro-body p {
-        font-size: 15px;
-        line-height: 1.9;
       }
       .profile-name {
         font-size: 26px;
@@ -1834,33 +2077,31 @@
   <div class="admin-bar" id="adminBar"></div>
 
   <div class="container">
-    <section class="hero" id="heroSection">
-      <div class="hero__inner">
-        <div class="hero__text">
-          <div class="hero__logo">
-            <img id="heroLogoImg" src="images/chaoschild.png" data-orig="images/chaoschild.png" alt="CHAOS;CHILD" />
-          </div>
-          <h1 class="hero__mystery mincho">神秘少女</h1>
-          <div class="hero__spoiler" id="heroSpoiler">
-            <button type="button" class="hero__spoiler-trigger" id="heroSpoilerBtn">
-              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>
-              <span>点击揭晓真名</span>
-            </button>
-            <div class="hero__spoiler-content">
-              <div class="hero__realname-row">
-                <span class="hero__realname mincho">南沢泉理</span>
-                <span class="hero__realname-en en">MINAMISAWA SENRI</span>
-              </div>
-              <p class="hero__caption mincho">chaos；child （混沌之子）里的女角色，在来栖乃乃线中现出真身，是世界上最好的姐姐（笑）</p>
-            </div>
-          </div>
+    <!-- 1. 开场欢迎界面（特效 A：黑底高亮条 + 字符解码） -->
+    <section class="welcome" id="welcomeSection">
+      <div class="welcome__stage">
+        <button type="button" class="welcome__ciaos-btn" id="ciaosBtn" aria-label="CIAOS!">
+          <span class="welcome__ciaos-text" id="ciaosText" data-text="CIAOS!">CIAOS!</span>
+        </button>
+
+        <div class="welcome__note">
+          <svg class="welcome__arrow-up" viewBox="0 0 24 36" aria-hidden="true">
+            <path d="M12 35V3M5 10l7-7 7 7" />
+          </svg>
+          <span class="welcome__note-text">CIAOS 是意大利语里「你好」的意思</span>
         </div>
-        <div class="hero__image">
-          <img id="heroMainImg" src="images/senri.png" data-orig="images/senri.png" alt="神秘少女" />
+
+        <div class="welcome__sub-wrap">
+          <p class="welcome__sub-bar mincho" id="welcomeSub" data-text="欢迎来到我的个人网站！">欢迎来到我的个人网站！</p>
         </div>
       </div>
+
+      <button type="button" class="welcome__scroll-btn" id="welcomeScrollBtn" aria-label="向下浏览">
+        <svg viewBox="0 0 28 28"><path d="M6 10l8 8 8-8" /></svg>
+      </button>
     </section>
 
+    <!-- 2. 自我介绍 -->
     <section class="intro-section" id="introSection">
       <header class="subheader" data-reveal="1">
         <h2 class="en"><span class="subheader-wipe">INTRODUCTION</span></h2>
@@ -1871,8 +2112,47 @@
       </div>
     </section>
 
+    <!-- 3. 最喜欢的角色（神秘少女界面） -->
+    <section class="character-section" id="characterSection">
+      <div class="section-top-bar">
+        <header class="subheader" data-reveal="1">
+          <h2 class="en"><span class="subheader-wipe">FAVORITE CHARACTER</span></h2>
+          <div class="subheader-sub scramble-text" data-text="最喜欢的角色">最喜欢的角色</div>
+        </header>
+      </div>
+
+      <div class="hero" id="heroSection">
+        <div class="hero__inner">
+          <div class="hero__text">
+            <div class="hero__logo">
+              <img id="heroLogoImg" src="images/chaoschild.png" data-orig="images/chaoschild.png" alt="CHAOS;CHILD" />
+            </div>
+            <h3 class="hero__mystery mincho">神秘少女</h3>
+            <div class="hero__spoiler" id="heroSpoiler">
+              <button type="button" class="hero__spoiler-trigger" id="heroSpoilerBtn">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                <span>点击揭晓真名</span>
+              </button>
+              <div class="hero__spoiler-content">
+                <div class="hero__realname-row">
+                  <span class="hero__realname mincho">南沢泉理</span>
+                  <span class="hero__realname-en en">MINAMISAWA SENRI</span>
+                </div>
+                <p class="hero__caption mincho">chaos；child （混沌之子）里的女角色，在来栖乃乃线中现出真身，是世界上最好的姐姐（笑）</p>
+              </div>
+            </div>
+          </div>
+          <div class="hero__image">
+            <img id="heroMainImg" src="images/senri.png" data-orig="images/senri.png" alt="神秘少女" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 个人主页 -->
     <header class="profile-section" id="profileCard"></header>
 
+    <!-- 5. 游玩记录与分级榜单 -->
     <section class="section-block" id="archiveSection">
       <div class="section-top-bar">
         <header class="subheader" data-reveal="1">
@@ -2136,7 +2416,6 @@
     let currentView = "tier";
     let selectedCategory = "";
     let toastTimer = null;
-    let heroAnimated = false;
     const imagePreviewMap = {};
 
     function normalizeData(parsed) {
@@ -2252,18 +2531,69 @@
       img.remove();
     };
 
-    function triggerHeroEntrance() {
-      if (heroAnimated) return;
-      heroAnimated = true;
+    function scrambleOnce(el, totalFrames = 26, intervalMs = 24) {
+      if (!el) return;
+      if (el._scrambleTimer) clearInterval(el._scrambleTimer);
+      const target = el.dataset.text || el.textContent;
+      const chars = "0123456789ABCDEF/#$%&*+-=";
+      let frame = 0;
+      el._scrambleTimer = setInterval(() => {
+        frame++;
+        const progress = frame / totalFrames;
+        const lockedCount = Math.floor(progress * target.length);
+        let out = "";
+        for (let i = 0; i < target.length; i++) {
+          if (i < lockedCount) {
+            out += target[i];
+          } else {
+            out += chars[Math.floor(Math.random() * chars.length)];
+          }
+        }
+        el.textContent = out;
+        if (frame >= totalFrames) {
+          clearInterval(el._scrambleTimer);
+          el._scrambleTimer = null;
+          el.textContent = target;
+        }
+      }, intervalMs);
+    }
+
+    function runScramble(el) {
+      if (!el || el.dataset.scrambled === "1") return;
+      el.dataset.scrambled = "1";
+      scrambleOnce(el, 24, 24);
+    }
+
+    function initWelcome() {
+      const section = document.getElementById("welcomeSection");
+      const ciaosBtn = document.getElementById("ciaosBtn");
+      const ciaosText = document.getElementById("ciaosText");
+      const subEl = document.getElementById("welcomeSub");
+
       window.scrollTo(0, 0);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          document.body.setAttribute("data-loaded", "1");
+          section.classList.add("is-ready");
+          scrambleOnce(ciaosText, 18, 26);
+          setTimeout(() => {
+            scrambleOnce(subEl, 28, 24);
+          }, 960);
         });
+      });
+
+      ciaosBtn.addEventListener("click", () => {
+        ciaosBtn.classList.remove("is-glitch");
+        void ciaosBtn.offsetWidth;
+        ciaosBtn.classList.add("is-glitch");
+        scrambleOnce(ciaosText, 14, 24);
+      });
+
+      document.getElementById("welcomeScrollBtn").addEventListener("click", () => {
+        document.getElementById("introSection").scrollIntoView({ behavior: "smooth" });
       });
     }
 
-    function initHero() {
+    function initHeroImages() {
       const logoImg = document.getElementById("heroLogoImg");
       const mainImg = document.getElementById("heroMainImg");
 
@@ -2271,15 +2601,6 @@
         if (!img) return;
         img.addEventListener("error", () => handleImgFallback(img));
       });
-
-      if (mainImg && !mainImg.complete) {
-        const done = () => triggerHeroEntrance();
-        mainImg.addEventListener("load", done, { once: true });
-        mainImg.addEventListener("error", done, { once: true });
-        setTimeout(done, 700);
-      } else {
-        triggerHeroEntrance();
-      }
     }
 
     function renderCoverHtml(game, idx) {
@@ -2319,42 +2640,18 @@
       return `<p>${withInline}</p>`;
     }
 
-    function runScramble(el) {
-      if (!el || el.dataset.scrambled === "1") return;
-      el.dataset.scrambled = "1";
-      const target = el.dataset.text || el.textContent;
-      const chars = "0123456789ABCDEF/#$%&*+-=";
-      let frame = 0;
-      const totalFrames = 24;
-      const timer = setInterval(() => {
-        frame++;
-        const progress = frame / totalFrames;
-        const lockedCount = Math.floor(progress * target.length);
-        let out = "";
-        for (let i = 0; i < target.length; i++) {
-          if (i < lockedCount) {
-            out += target[i];
-          } else {
-            out += chars[Math.floor(Math.random() * chars.length)];
-          }
-        }
-        el.textContent = out;
-        if (frame >= totalFrames) {
-          clearInterval(timer);
-          el.textContent = target;
-        }
-      }, 24);
-    }
-
     function initScrollReveal() {
       const headers = document.querySelectorAll(".subheader[data-reveal]");
       const fades = document.querySelectorAll("[data-fade]");
+      const heroEl = document.getElementById("heroSection");
+
       if (!("IntersectionObserver" in window)) {
         headers.forEach(h => {
           h.classList.add("is-visible");
           runScramble(h.querySelector(".scramble-text"));
         });
         fades.forEach(f => f.classList.add("is-visible"));
+        if (heroEl) heroEl.classList.add("is-visible");
         return;
       }
 
@@ -2371,6 +2668,7 @@
 
       headers.forEach(h => io.observe(h));
       fades.forEach(f => io.observe(f));
+      if (heroEl) io.observe(heroEl);
     }
 
     async function ghFetch(endpoint, options = {}) {
@@ -3105,7 +3403,8 @@
     }
 
     bindEvents();
-    initHero();
+    initWelcome();
+    initHeroImages();
     initScrollReveal();
     loadInitialData();
   </script>
